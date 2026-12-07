@@ -93,10 +93,11 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                 ),
               ),
               const SizedBox(height: 14),
-
               Expanded(
                 child: _isLoading
-                    ? const Center(child: CircularProgressIndicator(color: Color(0xFFFF7A00)))
+                    ? const Center(
+                        child:
+                            CircularProgressIndicator(color: Color(0xFFFF7A00)))
                     : _favorites.isEmpty
                         ? Center(
                             child: Column(
@@ -110,12 +111,16 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                                 const SizedBox(height: 12),
                                 const Text(
                                   'No favorite restaurants yet.',
-                                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: Color(0xFF09202D)),
+                                  style: TextStyle(
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.bold,
+                                      color: Color(0xFF09202D)),
                                 ),
                                 const SizedBox(height: 4),
                                 const Text(
                                   'Heart your favorite dining spots to quickly access them here.',
-                                  style: TextStyle(fontSize: 12, color: Color(0xFF667085)),
+                                  style: TextStyle(
+                                      fontSize: 12, color: Color(0xFF667085)),
                                   textAlign: TextAlign.center,
                                 ),
                               ],
@@ -124,7 +129,8 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                         : ListView.builder(
                             itemCount: _favorites.length,
                             itemBuilder: (context, index) {
-                              final item = _favorites[index] as Map<String, dynamic>;
+                              final item =
+                                  _favorites[index] as Map<String, dynamic>;
                               return _buildFavoriteCard(item);
                             },
                           ),
@@ -137,7 +143,8 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
   }
 
   Widget _buildFavoriteCard(Map<String, dynamic> item) {
-    final name = item['name'] as String? ?? item['restaurant'] as String? ?? 'AZ Restro';
+    final name =
+        item['name'] as String? ?? item['restaurant'] as String? ?? 'AZ Restro';
     final branch = item['branch'] as String? ?? 'Main Flagship';
 
     return Container(
@@ -148,7 +155,8 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: const Color(0xFFEAECF0)),
         boxShadow: const [
-          BoxShadow(color: Color(0x0F000000), blurRadius: 6, offset: Offset(0, 3)),
+          BoxShadow(
+              color: Color(0x0F000000), blurRadius: 6, offset: Offset(0, 3)),
         ],
       ),
       child: Row(
@@ -160,7 +168,8 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
               color: const Color(0xFFFFF7EE),
               borderRadius: BorderRadius.circular(12),
             ),
-            child: const Icon(Icons.storefront_rounded, color: Color(0xFFFF7A00), size: 26),
+            child: const Icon(Icons.storefront_rounded,
+                color: Color(0xFFFF7A00), size: 26),
           ),
           const SizedBox(width: 14),
           Expanded(
@@ -169,11 +178,15 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
               children: [
                 Text(
                   name,
-                  style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: Color(0xFF09202D)),
+                  style: const TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.bold,
+                      color: Color(0xFF09202D)),
                 ),
                 Text(
                   branch,
-                  style: const TextStyle(fontSize: 12, color: Color(0xFF667085)),
+                  style:
+                      const TextStyle(fontSize: 12, color: Color(0xFF667085)),
                 ),
               ],
             ),

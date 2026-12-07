@@ -76,7 +76,8 @@ class _AuthScreenState extends State<AuthScreen> {
       } else {
         _showErrorDialog(
           title: 'Login Failed',
-          message: _viewModel.errorMessage ?? 'Unable to login. Please try again.',
+          message:
+              _viewModel.errorMessage ?? 'Unable to login. Please try again.',
         );
       }
     } else {
@@ -93,7 +94,8 @@ class _AuthScreenState extends State<AuthScreen> {
       if (success) {
         _showSuccessDialog(
           title: 'Registration Successful',
-          message: 'Account created successfully for ${_viewModel.currentUser?.fullName ?? "User"}!',
+          message:
+              'Account created successfully for ${_viewModel.currentUser?.fullName ?? "User"}!',
           onProceed: () {
             Navigator.of(context).push(
               MaterialPageRoute(
@@ -105,7 +107,8 @@ class _AuthScreenState extends State<AuthScreen> {
       } else {
         _showErrorDialog(
           title: 'Registration Failed',
-          message: _viewModel.errorMessage ?? 'Unable to register. Please try again.',
+          message: _viewModel.errorMessage ??
+              'Unable to register. Please try again.',
         );
       }
     }
@@ -142,7 +145,8 @@ class _AuthScreenState extends State<AuthScreen> {
             style: TextButton.styleFrom(
               foregroundColor: const Color(0xFFFF7A00),
             ),
-            child: const Text('OK', style: TextStyle(fontWeight: FontWeight.bold)),
+            child:
+                const Text('OK', style: TextStyle(fontWeight: FontWeight.bold)),
           ),
         ],
       ),
@@ -161,7 +165,8 @@ class _AuthScreenState extends State<AuthScreen> {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         title: Row(
           children: [
-            const Icon(Icons.check_circle_outline, color: Color(0xFF27AE60), size: 28),
+            const Icon(Icons.check_circle_outline,
+                color: Color(0xFF27AE60), size: 28),
             const SizedBox(width: 10),
             Expanded(
               child: Text(
@@ -191,7 +196,8 @@ class _AuthScreenState extends State<AuthScreen> {
                 borderRadius: BorderRadius.circular(10),
               ),
             ),
-            child: const Text('Continue', style: TextStyle(color: Colors.white)),
+            child:
+                const Text('Continue', style: TextStyle(color: Colors.white)),
           ),
         ],
       ),
@@ -218,7 +224,6 @@ class _AuthScreenState extends State<AuthScreen> {
               const SizedBox(height: 40),
               const TabzivoLogoHeader(subtitle: 'Join the Queue'),
               const SizedBox(height: 50),
-
               Container(
                 padding: const EdgeInsets.all(24),
                 decoration: BoxDecoration(
@@ -249,12 +254,12 @@ class _AuthScreenState extends State<AuthScreen> {
                         ),
                       ),
                       const SizedBox(height: 30),
-
                       if (isLogin) ...[
                         TextFormField(
                           controller: _loginEmailController,
                           keyboardType: TextInputType.emailAddress,
-                          decoration: _inputDecoration('Email or Phone', Icons.email_outlined),
+                          decoration: _inputDecoration(
+                              'Email or Phone', Icons.email_outlined),
                           validator: (value) =>
                               value == null || value.trim().isEmpty
                                   ? 'Please enter email or phone'
@@ -281,10 +286,9 @@ class _AuthScreenState extends State<AuthScreen> {
                               },
                             ),
                           ),
-                          validator: (value) =>
-                              value == null || value.isEmpty
-                                  ? 'Please enter password'
-                                  : null,
+                          validator: (value) => value == null || value.isEmpty
+                              ? 'Please enter password'
+                              : null,
                         ),
                         const SizedBox(height: 8),
                         Align(
@@ -293,7 +297,8 @@ class _AuthScreenState extends State<AuthScreen> {
                             onPressed: () {
                               Navigator.of(context).push(
                                 MaterialPageRoute(
-                                  builder: (context) => const ForgotPasswordScreen(),
+                                  builder: (context) =>
+                                      const ForgotPasswordScreen(),
                                 ),
                               );
                             },
@@ -310,7 +315,8 @@ class _AuthScreenState extends State<AuthScreen> {
                               child: TextFormField(
                                 controller: _firstNameController,
                                 textCapitalization: TextCapitalization.words,
-                                decoration: _inputDecoration('First Name', Icons.person_outline),
+                                decoration: _inputDecoration(
+                                    'First Name', Icons.person_outline),
                                 validator: (value) =>
                                     value == null || value.trim().isEmpty
                                         ? 'Please enter first name'
@@ -322,7 +328,8 @@ class _AuthScreenState extends State<AuthScreen> {
                               child: TextFormField(
                                 controller: _lastNameController,
                                 textCapitalization: TextCapitalization.words,
-                                decoration: _inputDecoration('Last Name', Icons.person_outline),
+                                decoration: _inputDecoration(
+                                    'Last Name', Icons.person_outline),
                                 validator: (value) =>
                                     value == null || value.trim().isEmpty
                                         ? 'Please enter last name'
@@ -335,12 +342,14 @@ class _AuthScreenState extends State<AuthScreen> {
                         TextFormField(
                           controller: _emailController,
                           keyboardType: TextInputType.emailAddress,
-                          decoration: _inputDecoration('Email', Icons.email_outlined),
+                          decoration:
+                              _inputDecoration('Email', Icons.email_outlined),
                           validator: (value) {
                             if (value == null || value.trim().isEmpty) {
                               return 'Please enter email';
                             }
-                            if (!RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$').hasMatch(value.trim())) {
+                            if (!RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$')
+                                .hasMatch(value.trim())) {
                               return 'Please enter a valid email';
                             }
                             return null;
@@ -350,7 +359,8 @@ class _AuthScreenState extends State<AuthScreen> {
                         TextFormField(
                           controller: _phoneController,
                           keyboardType: TextInputType.phone,
-                          decoration: _inputDecoration('Phone Number', Icons.phone_outlined),
+                          decoration: _inputDecoration(
+                              'Phone Number', Icons.phone_outlined),
                           validator: (value) =>
                               value == null || value.trim().isEmpty
                                   ? 'Please enter phone number'
@@ -389,7 +399,6 @@ class _AuthScreenState extends State<AuthScreen> {
                         ),
                         const SizedBox(height: 24),
                       ],
-
                       ListenableBuilder(
                         listenable: _viewModel,
                         builder: (context, child) {
@@ -400,7 +409,8 @@ class _AuthScreenState extends State<AuthScreen> {
                               onPressed: _viewModel.isLoading ? null : _submit,
                               style: ElevatedButton.styleFrom(
                                 backgroundColor: const Color(0xFFFF7A00),
-                                disabledBackgroundColor: const Color(0xFFFF7A00).withValues(alpha: 0.6),
+                                disabledBackgroundColor: const Color(0xFFFF7A00)
+                                    .withValues(alpha: 0.6),
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(12),
                                 ),
@@ -426,13 +436,14 @@ class _AuthScreenState extends State<AuthScreen> {
                           );
                         },
                       ),
-
                       const SizedBox(height: 20),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Text(
-                            isLogin ? "Don't have an account? " : "Already have an account? ",
+                            isLogin
+                                ? "Don't have an account? "
+                                : "Already have an account? ",
                             style: const TextStyle(color: Color(0xFF667085)),
                           ),
                           GestureDetector(
@@ -458,7 +469,8 @@ class _AuthScreenState extends State<AuthScreen> {
     );
   }
 
-  InputDecoration _inputDecoration(String label, IconData icon, {Widget? suffixIcon}) {
+  InputDecoration _inputDecoration(String label, IconData icon,
+      {Widget? suffixIcon}) {
     return InputDecoration(
       labelText: label,
       prefixIcon: Icon(icon, color: const Color(0xFF667085)),

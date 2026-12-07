@@ -26,7 +26,8 @@ class _ReviewScreenState extends State<ReviewScreen> {
   Future<void> _submitReview() async {
     if (_commentController.text.trim().isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Please write your comments before submitting.')),
+        const SnackBar(
+            content: Text('Please write your comments before submitting.')),
       );
       return;
     }
@@ -63,7 +64,9 @@ class _ReviewScreenState extends State<ReviewScreen> {
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Submission failed: ${e.toString()}'), backgroundColor: Colors.redAccent),
+        SnackBar(
+            content: Text('Submission failed: ${e.toString()}'),
+            backgroundColor: Colors.redAccent),
       );
     } finally {
       if (mounted) {
@@ -129,7 +132,9 @@ class _ReviewScreenState extends State<ReviewScreen> {
                       return IconButton(
                         iconSize: 36,
                         icon: Icon(
-                          starVal <= _foodRating ? Icons.star_rounded : Icons.star_outline_rounded,
+                          starVal <= _foodRating
+                              ? Icons.star_rounded
+                              : Icons.star_outline_rounded,
                           color: Colors.amber,
                         ),
                         onPressed: () {
@@ -148,8 +153,10 @@ class _ReviewScreenState extends State<ReviewScreen> {
                   controller: _commentController,
                   maxLines: 4,
                   decoration: InputDecoration(
-                    hintText: 'Write your comments here... (e.g. Great masala papad and quick service!)',
-                    hintStyle: const TextStyle(fontSize: 13, color: Color(0xFF98A2B3)),
+                    hintText:
+                        'Write your comments here... (e.g. Great masala papad and quick service!)',
+                    hintStyle:
+                        const TextStyle(fontSize: 13, color: Color(0xFF98A2B3)),
                     filled: true,
                     fillColor: const Color(0xFFF9FAFB),
                     border: OutlineInputBorder(
@@ -166,7 +173,10 @@ class _ReviewScreenState extends State<ReviewScreen> {
                   children: [
                     const Text(
                       'Post as public community review',
-                      style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: Color(0xFF09202D)),
+                      style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w600,
+                          color: Color(0xFF09202D)),
                     ),
                     Switch(
                       value: _isPublic,
@@ -194,7 +204,8 @@ class _ReviewScreenState extends State<ReviewScreen> {
                       ),
                     ),
                     child: _isSubmitting
-                        ? const CircularProgressIndicator(color: Colors.white, strokeWidth: 2)
+                        ? const CircularProgressIndicator(
+                            color: Colors.white, strokeWidth: 2)
                         : const Text(
                             'Submit Review',
                             style: TextStyle(

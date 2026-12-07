@@ -34,7 +34,8 @@ class TicketDashedBorderPainter extends CustomPainter {
       clockwise: false,
     );
     path.lineTo(size.width, size.height - radius);
-    path.quadraticBezierTo(size.width, size.height, size.width - radius, size.height);
+    path.quadraticBezierTo(
+        size.width, size.height, size.width - radius, size.height);
 
     // Bottom border
     path.lineTo(radius, size.height);

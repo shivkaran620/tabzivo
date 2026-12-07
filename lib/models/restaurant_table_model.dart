@@ -28,12 +28,20 @@ class TableModel {
   factory TableModel.fromJson(Map<String, dynamic> json) {
     return TableModel(
       id: json['id'] as String? ?? '',
-      name: json['name'] as String? ?? json['table_number'] as String? ?? 'Table',
-      tableNumber: json['table_number'] as String? ?? json['name'] as String? ?? 'Table',
+      name:
+          json['name'] as String? ?? json['table_number'] as String? ?? 'Table',
+      tableNumber:
+          json['table_number'] as String? ?? json['name'] as String? ?? 'Table',
       section: json['section'] as String? ?? 'Main Dining',
-      sectionName: json['section_name'] as String? ?? json['section'] as String? ?? 'Main Dining',
-      capacity: (json['capacity'] as num?)?.toInt() ?? (json['seats'] as num?)?.toInt() ?? 4,
-      seats: (json['seats'] as num?)?.toInt() ?? (json['capacity'] as num?)?.toInt() ?? 4,
+      sectionName: json['section_name'] as String? ??
+          json['section'] as String? ??
+          'Main Dining',
+      capacity: (json['capacity'] as num?)?.toInt() ??
+          (json['seats'] as num?)?.toInt() ??
+          4,
+      seats: (json['seats'] as num?)?.toInt() ??
+          (json['capacity'] as num?)?.toInt() ??
+          4,
       shape: json['shape'] as String? ?? 'square',
       status: json['status'] as String? ?? 'available',
       posX: json['pos_x'] as String? ?? '0.00',

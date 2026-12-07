@@ -29,7 +29,8 @@ class FavoritesRepositoryImpl implements FavoritesRepository {
     required String email,
   }) async {
     try {
-      final endpoint = '${ApiConstants.favoritesEndpoint}?branchId=${Uri.encodeComponent(branchId)}&customerId=${Uri.encodeComponent(customerId)}&email=${Uri.encodeComponent(email)}';
+      final endpoint =
+          '${ApiConstants.favoritesEndpoint}?branchId=${Uri.encodeComponent(branchId)}&customerId=${Uri.encodeComponent(customerId)}&email=${Uri.encodeComponent(email)}';
       final response = await _apiService.get(endpoint);
 
       if (response['data'] != null && response['data'] is List) {

@@ -21,7 +21,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
   final TextEditingController _lastNameController = TextEditingController();
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _phoneController = TextEditingController();
-  final TextEditingController _cityController = TextEditingController(text: 'Ahmedabad');
+  final TextEditingController _cityController =
+      TextEditingController(text: 'Ahmedabad');
 
   @override
   void initState() {
@@ -116,7 +117,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
       ),
       body: SafeArea(
         child: _isLoading
-            ? const Center(child: CircularProgressIndicator(color: Color(0xFFFF7A00)))
+            ? const Center(
+                child: CircularProgressIndicator(color: Color(0xFFFF7A00)))
             : SingleChildScrollView(
                 physics: const BouncingScrollPhysics(),
                 child: Column(
@@ -151,7 +153,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           ),
                           const SizedBox(height: 4),
                           Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 12, vertical: 4),
                             decoration: BoxDecoration(
                               color: const Color(0xFFFFF7EE),
                               borderRadius: BorderRadius.circular(12),
@@ -198,16 +201,24 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             // First Name
                             TextFormField(
                               controller: _firstNameController,
-                              decoration: _inputDecoration('First Name', Icons.person_outline),
-                              validator: (val) => val == null || val.trim().isEmpty ? 'Enter first name' : null,
+                              decoration: _inputDecoration(
+                                  'First Name', Icons.person_outline),
+                              validator: (val) =>
+                                  val == null || val.trim().isEmpty
+                                      ? 'Enter first name'
+                                      : null,
                             ),
                             const SizedBox(height: 14),
 
                             // Last Name
                             TextFormField(
                               controller: _lastNameController,
-                              decoration: _inputDecoration('Last Name', Icons.person_outline),
-                              validator: (val) => val == null || val.trim().isEmpty ? 'Enter last name' : null,
+                              decoration: _inputDecoration(
+                                  'Last Name', Icons.person_outline),
+                              validator: (val) =>
+                                  val == null || val.trim().isEmpty
+                                      ? 'Enter last name'
+                                      : null,
                             ),
                             const SizedBox(height: 14),
 
@@ -215,8 +226,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             TextFormField(
                               controller: _emailController,
                               keyboardType: TextInputType.emailAddress,
-                              decoration: _inputDecoration('Email Address', Icons.email_outlined),
-                              validator: (val) => val == null || val.trim().isEmpty ? 'Enter email' : null,
+                              decoration: _inputDecoration(
+                                  'Email Address', Icons.email_outlined),
+                              validator: (val) =>
+                                  val == null || val.trim().isEmpty
+                                      ? 'Enter email'
+                                      : null,
                             ),
                             const SizedBox(height: 14),
 
@@ -224,15 +239,20 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             TextFormField(
                               controller: _phoneController,
                               keyboardType: TextInputType.phone,
-                              decoration: _inputDecoration('Phone Number', Icons.phone_outlined),
-                              validator: (val) => val == null || val.trim().isEmpty ? 'Enter phone number' : null,
+                              decoration: _inputDecoration(
+                                  'Phone Number', Icons.phone_outlined),
+                              validator: (val) =>
+                                  val == null || val.trim().isEmpty
+                                      ? 'Enter phone number'
+                                      : null,
                             ),
                             const SizedBox(height: 14),
 
                             // City
                             TextFormField(
                               controller: _cityController,
-                              decoration: _inputDecoration('City', Icons.location_city_outlined),
+                              decoration: _inputDecoration(
+                                  'City', Icons.location_city_outlined),
                             ),
                             const SizedBox(height: 24),
 
@@ -252,7 +272,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                     ? const SizedBox(
                                         width: 22,
                                         height: 22,
-                                        child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2),
+                                        child: CircularProgressIndicator(
+                                            color: Colors.white,
+                                            strokeWidth: 2),
                                       )
                                     : const Text(
                                         'Save Changes',

@@ -36,9 +36,11 @@ class _BookingsListScreenState extends State<BookingsListScreen> {
         phone = user.phone;
       }
 
-      final reservations = await ReservationRepositoryImpl().getReservations(phone: phone);
+      final reservations =
+          await ReservationRepositoryImpl().getReservations(phone: phone);
 
-      final mappedBookings = reservations.map((res) => res.toBookingModel()).toList();
+      final mappedBookings =
+          reservations.map((res) => res.toBookingModel()).toList();
 
       if (mounted) {
         setState(() {
@@ -62,7 +64,8 @@ class _BookingsListScreenState extends State<BookingsListScreen> {
 
     // Combine active booking if not present in API list
     final List<BookingModel> displayBookings = [..._apiBookings];
-    if (activeBooking != null && !_apiBookings.any((b) => b.id == activeBooking.id)) {
+    if (activeBooking != null &&
+        !_apiBookings.any((b) => b.id == activeBooking.id)) {
       displayBookings.insert(0, activeBooking);
     }
 
@@ -96,14 +99,14 @@ class _BookingsListScreenState extends State<BookingsListScreen> {
                     ),
                   ),
                   IconButton(
-                    icon: const Icon(Icons.refresh_rounded, color: Color(0xFFFF7A00)),
+                    icon: const Icon(Icons.refresh_rounded,
+                        color: Color(0xFFFF7A00)),
                     onPressed: _fetchUserReservations,
                     tooltip: 'Refresh',
                   ),
                 ],
               ),
               const SizedBox(height: 10),
-
               Expanded(
                 child: _isLoading
                     ? const Center(
@@ -116,11 +119,13 @@ class _BookingsListScreenState extends State<BookingsListScreen> {
                             child: Column(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                const Icon(Icons.error_outline_rounded, color: Colors.redAccent, size: 40),
+                                const Icon(Icons.error_outline_rounded,
+                                    color: Colors.redAccent, size: 40),
                                 const SizedBox(height: 10),
                                 Text(
                                   _errorMessage!,
-                                  style: const TextStyle(color: Color(0xFF667085), fontSize: 13),
+                                  style: const TextStyle(
+                                      color: Color(0xFF667085), fontSize: 13),
                                   textAlign: TextAlign.center,
                                 ),
                                 const SizedBox(height: 12),
@@ -129,7 +134,8 @@ class _BookingsListScreenState extends State<BookingsListScreen> {
                                   style: ElevatedButton.styleFrom(
                                     backgroundColor: const Color(0xFFFF7A00),
                                   ),
-                                  child: const Text('Retry', style: TextStyle(color: Colors.white)),
+                                  child: const Text('Retry',
+                                      style: TextStyle(color: Colors.white)),
                                 ),
                               ],
                             ),
@@ -220,9 +226,11 @@ class _BookingsListScreenState extends State<BookingsListScreen> {
                   child: Row(
                     children: [
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 10, vertical: 4),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFFF7A00).withValues(alpha: 0.15),
+                          color:
+                              const Color(0xFFFF7A00).withValues(alpha: 0.15),
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: Text(
@@ -251,7 +259,8 @@ class _BookingsListScreenState extends State<BookingsListScreen> {
                   ),
                 ),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                   decoration: BoxDecoration(
                     color: const Color(0xFFEAF7ED),
                     borderRadius: BorderRadius.circular(20),
@@ -273,17 +282,20 @@ class _BookingsListScreenState extends State<BookingsListScreen> {
             const SizedBox(height: 12),
             const Divider(color: Color(0xFFEAECF0), height: 1),
             const SizedBox(height: 12),
-
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Row(
                   children: [
-                    const Icon(Icons.groups_outlined, size: 16, color: Color(0xFF667085)),
+                    const Icon(Icons.groups_outlined,
+                        size: 16, color: Color(0xFF667085)),
                     const SizedBox(width: 4),
                     Text(
                       '${item.numberOfPersons} Guests',
-                      style: const TextStyle(fontSize: 13, color: Color(0xFF09202D), fontWeight: FontWeight.w600),
+                      style: const TextStyle(
+                          fontSize: 13,
+                          color: Color(0xFF09202D),
+                          fontWeight: FontWeight.w600),
                     ),
                   ],
                 ),
@@ -297,7 +309,10 @@ class _BookingsListScreenState extends State<BookingsListScreen> {
                     const SizedBox(width: 4),
                     Text(
                       '${item.bookingDate ?? ''}${item.bookingTime != null && item.bookingTime!.isNotEmpty ? ' • ${item.bookingTime}' : ''}',
-                      style: const TextStyle(fontSize: 13, color: Color(0xFF09202D), fontWeight: FontWeight.w600),
+                      style: const TextStyle(
+                          fontSize: 13,
+                          color: Color(0xFF09202D),
+                          fontWeight: FontWeight.w600),
                     ),
                   ],
                 ),

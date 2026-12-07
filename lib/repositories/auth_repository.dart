@@ -40,7 +40,8 @@ class AuthRepositoryImpl implements AuthRepository {
         fullName: '${request.firstName} ${request.lastName}'.trim(),
         phone: request.phone,
         email: request.email,
-        memberCode: 'TZ-${request.phone.isNotEmpty ? request.phone : "123456"}-100',
+        memberCode:
+            'TZ-${request.phone.isNotEmpty ? request.phone : "123456"}-100',
         tier: 'standard',
         allergies: [],
         dietaryPreferences: [],

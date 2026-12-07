@@ -36,28 +36,35 @@ class _CartScreenState extends State<CartScreen> {
 
     try {
       final user = await SessionManager().getUserSession();
-      final itemsList = appState.cartItems.map((item) => {
-        'name': item.name,
-        'qty': item.quantity,
-        'price': item.price,
-      }).toList();
+      final itemsList = appState.cartItems
+          .map((item) => {
+                'name': item.name,
+                'qty': item.quantity,
+                'price': item.price,
+              })
+          .toList();
 
-      final paidAmount = _payAdvanceSelected ? appState.advanceAmount : appState.payableTotal;
+      final paidAmount =
+          _payAdvanceSelected ? appState.advanceAmount : appState.payableTotal;
 
       await OrderRepositoryImpl().createOrder(
         branchId: '11fa80f5-c3a1-41d5-9f6c-d4cd123fe851',
-        table: appState.activeBooking?.tableNumber ?? appState.activeBooking?.tokenNumber ?? 'Table 1',
+        table: appState.activeBooking?.tableNumber ??
+            appState.activeBooking?.tokenNumber ??
+            'Table 1',
         items: itemsList,
         subtotal: appState.itemsTotal,
         tax: appState.taxAmount,
         amount: paidAmount,
         orderType: 'dine_in',
         paymentMethod: _payAdvanceSelected ? 'pay_advance' : 'pay_at_end',
-        dinerUser: user != null ? {
-          'id': user.id,
-          'email': user.email,
-          'fullName': user.fullName,
-        } : null,
+        dinerUser: user != null
+            ? {
+                'id': user.id,
+                'email': user.email,
+                'fullName': user.fullName,
+              }
+            : null,
       );
 
       if (!mounted) return;
@@ -74,7 +81,9 @@ class _CartScreenState extends State<CartScreen> {
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Order error: ${e.toString()}'), backgroundColor: Colors.redAccent),
+        SnackBar(
+            content: Text('Order error: ${e.toString()}'),
+            backgroundColor: Colors.redAccent),
       );
     } finally {
       if (mounted) {
@@ -106,11 +115,13 @@ class _CartScreenState extends State<CartScreen> {
               children: [
                 // App Header
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
                   child: Row(
                     children: [
                       IconButton(
-                        icon: const Icon(Icons.arrow_back_rounded, color: Colors.white, size: 24),
+                        icon: const Icon(Icons.arrow_back_rounded,
+                            color: Colors.white, size: 24),
                         onPressed: () => Navigator.of(context).pop(),
                       ),
                       const Expanded(
@@ -160,7 +171,8 @@ class _CartScreenState extends State<CartScreen> {
                                 },
                                 child: const Row(
                                   children: [
-                                    Icon(Icons.delete_outline_rounded, color: Colors.redAccent, size: 18),
+                                    Icon(Icons.delete_outline_rounded,
+                                        color: Colors.redAccent, size: 18),
                                     SizedBox(width: 4),
                                     Text(
                                       'Clear Cart',
@@ -183,7 +195,8 @@ class _CartScreenState extends State<CartScreen> {
                             child: Center(
                               child: Text(
                                 'Your cart is empty',
-                                style: TextStyle(fontSize: 15, color: Color(0xFF667085)),
+                                style: TextStyle(
+                                    fontSize: 15, color: Color(0xFF667085)),
                               ),
                             ),
                           )
@@ -208,7 +221,8 @@ class _CartScreenState extends State<CartScreen> {
                             } else {
                               Navigator.of(context).push(
                                 MaterialPageRoute(
-                                  builder: (context) => MenuScreen(booking: widget.booking),
+                                  builder: (context) =>
+                                      MenuScreen(booking: widget.booking),
                                 ),
                               );
                             }
@@ -219,12 +233,14 @@ class _CartScreenState extends State<CartScreen> {
                             decoration: BoxDecoration(
                               color: const Color(0xFFFFF7EE),
                               borderRadius: BorderRadius.circular(14),
-                              border: Border.all(color: const Color(0xFFFF7A00), width: 1.5),
+                              border: Border.all(
+                                  color: const Color(0xFFFF7A00), width: 1.5),
                             ),
                             child: const Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                Icon(Icons.add_circle_outline_rounded, color: Color(0xFFFF7A00), size: 20),
+                                Icon(Icons.add_circle_outline_rounded,
+                                    color: Color(0xFFFF7A00), size: 20),
                                 SizedBox(width: 8),
                                 Text(
                                   'Add More Items',
@@ -246,7 +262,8 @@ class _CartScreenState extends State<CartScreen> {
                           decoration: BoxDecoration(
                             color: const Color(0xFFF9FAFB),
                             borderRadius: BorderRadius.circular(18),
-                            border: Border.all(color: const Color(0xFFEAECF0), width: 1.2),
+                            border: Border.all(
+                                color: const Color(0xFFEAECF0), width: 1.2),
                           ),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -273,13 +290,15 @@ class _CartScreenState extends State<CartScreen> {
 
                               // Highlighted Peach Payable Amount Row
                               Container(
-                                padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 14),
+                                padding: const EdgeInsets.symmetric(
+                                    vertical: 12, horizontal: 14),
                                 decoration: BoxDecoration(
                                   color: const Color(0xFFFFF7EE),
                                   borderRadius: BorderRadius.circular(12),
                                 ),
                                 child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
                                   children: [
                                     const Text(
                                       'Payable Amount',
@@ -318,7 +337,9 @@ class _CartScreenState extends State<CartScreen> {
                               color: const Color(0xFFFFF7EE),
                               borderRadius: BorderRadius.circular(16),
                               border: Border.all(
-                                color: _payAdvanceSelected ? const Color(0xFFFF7A00) : const Color(0xFFFFEAD5),
+                                color: _payAdvanceSelected
+                                    ? const Color(0xFFFF7A00)
+                                    : const Color(0xFFFFEAD5),
                                 width: 1.5,
                               ),
                             ),
@@ -330,7 +351,9 @@ class _CartScreenState extends State<CartScreen> {
                                   height: 22,
                                   margin: const EdgeInsets.only(top: 2),
                                   decoration: BoxDecoration(
-                                    color: _payAdvanceSelected ? const Color(0xFFFF7A00) : Colors.white,
+                                    color: _payAdvanceSelected
+                                        ? const Color(0xFFFF7A00)
+                                        : Colors.white,
                                     borderRadius: BorderRadius.circular(6),
                                     border: Border.all(
                                       color: const Color(0xFFFF7A00),
@@ -338,13 +361,15 @@ class _CartScreenState extends State<CartScreen> {
                                     ),
                                   ),
                                   child: _payAdvanceSelected
-                                      ? const Icon(Icons.check_rounded, size: 16, color: Colors.white)
+                                      ? const Icon(Icons.check_rounded,
+                                          size: 16, color: Colors.white)
                                       : null,
                                 ),
                                 const SizedBox(width: 12),
                                 Expanded(
                                   child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
                                       Row(
                                         children: [
@@ -357,7 +382,9 @@ class _CartScreenState extends State<CartScreen> {
                                             ),
                                           ),
                                           const SizedBox(width: 4),
-                                          const Icon(Icons.info_outline_rounded, size: 16, color: Color(0xFF667085)),
+                                          const Icon(Icons.info_outline_rounded,
+                                              size: 16,
+                                              color: Color(0xFF667085)),
                                         ],
                                       ),
                                       const SizedBox(height: 2),
@@ -389,7 +416,8 @@ class _CartScreenState extends State<CartScreen> {
                             ),
                             boxShadow: [
                               BoxShadow(
-                                color: const Color(0xFFFF7A00).withValues(alpha: 0.3),
+                                color: const Color(0xFFFF7A00)
+                                    .withValues(alpha: 0.3),
                                 blurRadius: 10,
                                 offset: const Offset(0, 4),
                               ),
@@ -402,13 +430,15 @@ class _CartScreenState extends State<CartScreen> {
                             style: ElevatedButton.styleFrom(
                               backgroundColor: Colors.transparent,
                               shadowColor: Colors.transparent,
-                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                              shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(16)),
                             ),
                             child: _isOrdering
                                 ? const SizedBox(
                                     width: 24,
                                     height: 24,
-                                    child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2.5),
+                                    child: CircularProgressIndicator(
+                                        color: Colors.white, strokeWidth: 2.5),
                                   )
                                 : Row(
                                     mainAxisAlignment: MainAxisAlignment.center,
@@ -422,7 +452,8 @@ class _CartScreenState extends State<CartScreen> {
                                         ),
                                       ),
                                       const SizedBox(width: 8),
-                                      const Icon(Icons.arrow_forward_rounded, color: Colors.white, size: 20),
+                                      const Icon(Icons.arrow_forward_rounded,
+                                          color: Colors.white, size: 20),
                                     ],
                                   ),
                           ),
@@ -431,7 +462,8 @@ class _CartScreenState extends State<CartScreen> {
 
                         // Information Note Box
                         Container(
-                          padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 14),
+                          padding: const EdgeInsets.symmetric(
+                              vertical: 12, horizontal: 14),
                           decoration: BoxDecoration(
                             color: const Color(0xFFF0F8FF),
                             borderRadius: BorderRadius.circular(14),
@@ -439,7 +471,8 @@ class _CartScreenState extends State<CartScreen> {
                           ),
                           child: Row(
                             children: [
-                              const Icon(Icons.access_time_outlined, color: Color(0xFF1570EF), size: 20),
+                              const Icon(Icons.access_time_outlined,
+                                  color: Color(0xFF1570EF), size: 20),
                               const SizedBox(width: 10),
                               Expanded(
                                 child: Text(
@@ -494,7 +527,8 @@ class _CartScreenState extends State<CartScreen> {
                   width: 65,
                   height: 65,
                   color: const Color(0xFFFFF4E5),
-                  child: const Icon(Icons.fastfood_rounded, color: Color(0xFFFF7A00), size: 32),
+                  child: const Icon(Icons.fastfood_rounded,
+                      color: Color(0xFFFF7A00), size: 32),
                 ),
               ),
               const SizedBox(width: 12),
@@ -509,10 +543,12 @@ class _CartScreenState extends State<CartScreen> {
                         Container(
                           padding: const EdgeInsets.all(2),
                           decoration: BoxDecoration(
-                            border: Border.all(color: const Color(0xFF27AE60), width: 1.5),
+                            border: Border.all(
+                                color: const Color(0xFF27AE60), width: 1.5),
                             borderRadius: BorderRadius.circular(4),
                           ),
-                          child: const CircleAvatar(radius: 3, backgroundColor: Color(0xFF27AE60)),
+                          child: const CircleAvatar(
+                              radius: 3, backgroundColor: Color(0xFF27AE60)),
                         ),
                         const SizedBox(width: 6),
                         Expanded(
@@ -545,7 +581,8 @@ class _CartScreenState extends State<CartScreen> {
                       decoration: BoxDecoration(
                         color: const Color(0xFFFFF7EE),
                         borderRadius: BorderRadius.circular(8),
-                        border: Border.all(color: const Color(0xFFFF7A00), width: 1.2),
+                        border: Border.all(
+                            color: const Color(0xFFFF7A00), width: 1.2),
                       ),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
@@ -554,7 +591,8 @@ class _CartScreenState extends State<CartScreen> {
                             onTap: () {
                               AppState().updateItemQuantity(item.id, -1);
                             },
-                            child: const Icon(Icons.remove_rounded, color: Color(0xFFFF7A00), size: 16),
+                            child: const Icon(Icons.remove_rounded,
+                                color: Color(0xFFFF7A00), size: 16),
                           ),
                           Padding(
                             padding: const EdgeInsets.symmetric(horizontal: 10),
@@ -571,7 +609,8 @@ class _CartScreenState extends State<CartScreen> {
                             onTap: () {
                               AppState().updateItemQuantity(item.id, 1);
                             },
-                            child: const Icon(Icons.add_rounded, color: Color(0xFFFF7A00), size: 16),
+                            child: const Icon(Icons.add_rounded,
+                                color: Color(0xFFFF7A00), size: 16),
                           ),
                         ],
                       ),
@@ -597,7 +636,8 @@ class _CartScreenState extends State<CartScreen> {
             right: -8,
             top: -8,
             child: IconButton(
-              icon: const Icon(Icons.close_rounded, color: Color(0xFF98A2B3), size: 18),
+              icon: const Icon(Icons.close_rounded,
+                  color: Color(0xFF98A2B3), size: 18),
               onPressed: () {
                 AppState().updateItemQuantity(item.id, -item.quantity);
               },

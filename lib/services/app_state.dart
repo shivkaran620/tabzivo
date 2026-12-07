@@ -4,6 +4,7 @@ import '../models/food_item_model.dart';
 import '../models/queue_item_model.dart';
 import '../models/restaurant_table_model.dart';
 import '../repositories/restaurant_repository.dart';
+import '../repositories/queue_repository.dart';
 
 class AppState extends ChangeNotifier {
   static final AppState _instance = AppState._internal();
@@ -34,8 +35,10 @@ class AppState extends ChangeNotifier {
     notifyListeners();
 
     try {
-      final data = await RestaurantRepositoryImpl().getRestaurantMenu(restaurantId);
-      if (data['restaurant'] != null && (data['restaurant'] as String).isNotEmpty) {
+      final data =
+          await RestaurantRepositoryImpl().getRestaurantMenu(restaurantId);
+      if (data['restaurant'] != null &&
+          (data['restaurant'] as String).isNotEmpty) {
         String restName = data['restaurant'];
         if (data['branch'] != null && (data['branch'] as String).isNotEmpty) {
           restName = '$restName - ${data['branch']}';
@@ -71,7 +74,8 @@ class AppState extends ChangeNotifier {
 
   Future<void> loadRestaurantTables(String restaurantId) async {
     try {
-      final fetchedTables = await RestaurantRepositoryImpl().getRestaurantTables(restaurantId);
+      final fetchedTables =
+          await RestaurantRepositoryImpl().getRestaurantTables(restaurantId);
       if (fetchedTables.isNotEmpty) {
         _tablesList.clear();
         _tablesList.addAll(fetchedTables);
@@ -88,15 +92,80 @@ class AppState extends ChangeNotifier {
 
   int _tokenCounter = 28;
 
+  // Queue Methods
+  Future<void> fetchLiveQueue(String branchId, String phone) async {
+    try {
+      final repo = QueueRepositoryImpl();
+      final response =
+          await repo.checkLiveQueue(branchId: branchId, phone: phone);
+      if (response['data'] != null) {
+        final data = response['data'] as Map<String, dynamic>;
+
+        if (data['tickets'] != null && data['tickets'] is List) {
+          final List<dynamic> ticketsList = data['tickets'];
+          final List<QueueItemModel> newQueue = [];
+
+          for (var t in ticketsList) {
+            final tMap = t as Map<String, dynamic>;
+
+            QueueStatus qStatus = QueueStatus.waiting;
+            if (tMap['status'] == 'now_serving' || tMap['status'] == 'called') {
+              qStatus = QueueStatus.nowServing;
+            } else if (tMap['status'] == 'next') {
+              qStatus = QueueStatus.next;
+            }
+
+            newQueue.add(QueueItemModel(
+              tokenNumber: tMap['ticket_number']?.toString() ?? 'T---',
+              guests: tMap['party_size'] ?? 1,
+              status: qStatus,
+              estimatedWait: '~ ${tMap['estimated_wait_minutes'] ?? 0} min',
+            ));
+          }
+
+          _queueList.clear();
+          _queueList.addAll(newQueue);
+          notifyListeners();
+        }
+      }
+    } catch (_) {
+      // Keep existing mock data if API call fails
+    }
+  }
+
   void _initDefaultData() {
     // Initial Queue Items
     _queueList.addAll([
-      QueueItemModel(tokenNumber: 'T024', guests: 4, status: QueueStatus.nowServing, estimatedWait: '-'),
-      QueueItemModel(tokenNumber: 'T025', guests: 2, status: QueueStatus.next, estimatedWait: '~ 5 min'),
-      QueueItemModel(tokenNumber: 'T026', guests: 6, status: QueueStatus.waiting, estimatedWait: '~ 10 min'),
-      QueueItemModel(tokenNumber: 'T027', guests: 4, status: QueueStatus.waiting, estimatedWait: '~ 12 min'),
-      QueueItemModel(tokenNumber: 'T028', guests: 4, status: QueueStatus.waiting, estimatedWait: '~ 15 min'),
-      QueueItemModel(tokenNumber: 'T029', guests: 2, status: QueueStatus.waiting, estimatedWait: '~ 18 min'),
+      QueueItemModel(
+          tokenNumber: 'T024',
+          guests: 4,
+          status: QueueStatus.nowServing,
+          estimatedWait: '-'),
+      QueueItemModel(
+          tokenNumber: 'T025',
+          guests: 2,
+          status: QueueStatus.next,
+          estimatedWait: '~ 5 min'),
+      QueueItemModel(
+          tokenNumber: 'T026',
+          guests: 6,
+          status: QueueStatus.waiting,
+          estimatedWait: '~ 10 min'),
+      QueueItemModel(
+          tokenNumber: 'T027',
+          guests: 4,
+          status: QueueStatus.waiting,
+          estimatedWait: '~ 12 min'),
+      QueueItemModel(
+          tokenNumber: 'T028',
+          guests: 4,
+          status: QueueStatus.waiting,
+          estimatedWait: '~ 15 min'),
+      QueueItemModel(
+          tokenNumber: 'T029',
+          guests: 2,
+          status: QueueStatus.waiting,
+          estimatedWait: '~ 18 min'),
     ]);
 
     // Initial Menu Items
@@ -104,10 +173,12 @@ class AppState extends ChangeNotifier {
       FoodItemModel(
         id: 'prod_masala_papad',
         name: 'Masala Papad',
-        description: 'Crisp roasted papad garnished with diced onions, juicy tomatoes, fresh coriander and chatpata chaat masala',
+        description:
+            'Crisp roasted papad garnished with diced onions, juicy tomatoes, fresh coriander and chatpata chaat masala',
         price: 50,
         category: 'Starters',
-        imageUrl: 'https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=300',
+        imageUrl:
+            'https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=300',
         quantity: 0,
       ),
       FoodItemModel(
@@ -116,7 +187,8 @@ class AppState extends ChangeNotifier {
         description: 'Grilled cottage cheese with aromatic spices.',
         price: 299,
         category: 'Starters',
-        imageUrl: 'https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=300',
+        imageUrl:
+            'https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=300',
         quantity: 0,
       ),
       FoodItemModel(
@@ -125,7 +197,8 @@ class AppState extends ChangeNotifier {
         description: 'Crispy and golden fries.',
         price: 149,
         category: 'Starters',
-        imageUrl: 'https://images.unsplash.com/photo-1576107232684-1279f3908594?w=300',
+        imageUrl:
+            'https://images.unsplash.com/photo-1576107232684-1279f3908594?w=300',
         quantity: 0,
       ),
       FoodItemModel(
@@ -134,7 +207,8 @@ class AppState extends ChangeNotifier {
         description: 'Rich and creamy paneer curry.',
         price: 349,
         category: 'Main Course',
-        imageUrl: 'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=300',
+        imageUrl:
+            'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=300',
         quantity: 0,
       ),
       FoodItemModel(
@@ -143,7 +217,8 @@ class AppState extends ChangeNotifier {
         description: 'Aromatic basmati rice with fresh vegetables.',
         price: 299,
         category: 'Main Course',
-        imageUrl: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=300',
+        imageUrl:
+            'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=300',
         quantity: 0,
       ),
       FoodItemModel(
@@ -152,7 +227,8 @@ class AppState extends ChangeNotifier {
         description: 'Classic Veg Pizza',
         price: 249,
         category: 'Pizza',
-        imageUrl: 'https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?w=300',
+        imageUrl:
+            'https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?w=300',
         quantity: 0,
       ),
     ]);
@@ -178,9 +254,8 @@ class AppState extends ChangeNotifier {
 
     final int guests = int.tryParse(numberOfPersons) ?? 2;
     final int waitMinutes = (guests * 3) + (_queueList.length * 2);
-    final String estimatedWait = bookingType == 'Advance'
-        ? 'Confirmed'
-        : '≈ $waitMinutes Minutes';
+    final String estimatedWait =
+        bookingType == 'Advance' ? 'Confirmed' : '≈ $waitMinutes Minutes';
 
     final booking = BookingModel(
       id: id ?? '',
@@ -262,9 +337,11 @@ class AppState extends ChangeNotifier {
     return item.tokenNumber;
   }
 
-  int get availableTablesCount =>
-      _tablesList.isNotEmpty ? _tablesList.where((t) => t.status == 'available').length : 12;
+  int get availableTablesCount => _tablesList.isNotEmpty
+      ? _tablesList.where((t) => t.status == 'available').length
+      : 12;
 
-  int get occupiedTablesCount =>
-      _tablesList.isNotEmpty ? _tablesList.where((t) => t.status != 'available').length : 0;
+  int get occupiedTablesCount => _tablesList.isNotEmpty
+      ? _tablesList.where((t) => t.status != 'available').length
+      : 0;
 }

@@ -14,7 +14,8 @@ class FoodItemModel {
     required this.description,
     required this.price,
     required this.category,
-    this.imageUrl = 'https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=300',
+    this.imageUrl =
+        'https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=300',
     this.isVeg = true,
     this.quantity = 0,
   });

@@ -13,13 +13,16 @@ class ApiService {
       : _client = client ?? http.Client(),
         _baseUrl = baseUrl ?? ApiConstants.baseUrl;
 
-  Future<Map<String, String>> _buildHeaders(Map<String, String>? customHeaders) async {
+  Future<Map<String, String>> _buildHeaders(Map<String, String>? customHeaders,
+      {bool requireAuth = true}) async {
     final headers = <String, String>{
       'Content-Type': 'application/json',
     };
-    final token = await SessionManager().getToken();
-    if (token != null && token.isNotEmpty) {
-      headers['Authorization'] = 'Bearer $token';
+    if (requireAuth) {
+      final token = await SessionManager().getToken();
+      if (token != null && token.isNotEmpty) {
+        headers['Authorization'] = 'Bearer $token';
+      }
     }
     if (customHeaders != null) {
       headers.addAll(customHeaders);
@@ -27,7 +30,8 @@ class ApiService {
     return headers;
   }
 
-  void _logRequest(String method, Uri uri, Map<String, String> headers, [dynamic body]) {
+  void _logRequest(String method, Uri uri, Map<String, String> headers,
+      [dynamic body]) {
     debugPrint('\n==================== 🌐 API REQUEST ====================');
     debugPrint('--> $method $uri');
     debugPrint('Headers: $headers');
@@ -54,9 +58,11 @@ class ApiService {
   Future<Map<String, dynamic>> get(
     String endpoint, {
     Map<String, String>? headers,
+    bool requireAuth = true,
   }) async {
     final uri = Uri.parse('$_baseUrl$endpoint');
-    final combinedHeaders = await _buildHeaders(headers);
+    final combinedHeaders =
+        await _buildHeaders(headers, requireAuth: requireAuth);
 
     _logRequest('GET', uri, combinedHeaders);
 
@@ -79,9 +85,11 @@ class ApiService {
     String endpoint, {
     required Map<String, dynamic> body,
     Map<String, String>? headers,
+    bool requireAuth = true,
   }) async {
     final uri = Uri.parse('$_baseUrl$endpoint');
-    final combinedHeaders = await _buildHeaders(headers);
+    final combinedHeaders =
+        await _buildHeaders(headers, requireAuth: requireAuth);
 
     _logRequest('POST', uri, combinedHeaders, body);
 
@@ -105,9 +113,11 @@ class ApiService {
     String endpoint, {
     required Map<String, dynamic> body,
     Map<String, String>? headers,
+    bool requireAuth = true,
   }) async {
     final uri = Uri.parse('$_baseUrl$endpoint');
-    final combinedHeaders = await _buildHeaders(headers);
+    final combinedHeaders =
+        await _buildHeaders(headers, requireAuth: requireAuth);
 
     _logRequest('PUT', uri, combinedHeaders, body);
 
@@ -127,23 +137,62 @@ class ApiService {
     }
   }
 
+  // ===========================================================================
+  // LIVE QUEUE APIs (Without Client Login)
+  // ===========================================================================
+
+  /// Get Live Queue Status (Guest by Phone)
+  /// Returns waitingCount, estimatedWaitMinutes, and up to 5 active tickets
+  Future<Map<String, dynamic>> getLiveQueueStatus({
+    required String branchId,
+    required String phone,
+  }) async {
+    final endpoint = '/api/v1/dining/queue?branchId=$branchId&phone=$phone';
+    return await get(endpoint, requireAuth: false);
+  }
+
+  /// Join Live Queue (Create Ticket for Guest)
+  /// Adds a guest to the waitlist queue and returns ticket_number + estimated_wait_minutes
+  Future<Map<String, dynamic>> joinLiveQueue({
+    required String branchId,
+    required int partySize,
+    required String customerName,
+    required String phone,
+    String? preferredSectionId,
+    String? notes,
+  }) async {
+    final endpoint = '/api/v1/dining/queue';
+    final body = {
+      'branchId': branchId,
+      'partySize': partySize,
+      'customerName': customerName,
+      'phone': phone,
+      'preferredSectionId': preferredSectionId,
+      'notes': notes,
+    };
+    return await post(endpoint, body: body, requireAuth: false);
+  }
+
   Map<String, dynamic> _handleResponse(http.Response response) {
     Map<String, dynamic> body;
     try {
       body = jsonDecode(response.body) as Map<String, dynamic>;
     } catch (_) {
-      throw ApiException('Invalid response format from server (${response.statusCode}).');
+      throw ApiException(
+          'Invalid response format from server (${response.statusCode}).');
     }
 
     if (response.statusCode >= 200 && response.statusCode < 300) {
       if (body['success'] == true || body.containsKey('data')) {
         return body;
       } else {
-        final msg = _extractErrorMessage(body) ?? 'An unexpected error occurred.';
+        final msg =
+            _extractErrorMessage(body) ?? 'An unexpected error occurred.';
         throw ApiException(msg, statusCode: response.statusCode);
       }
     } else {
-      final msg = _extractErrorMessage(body) ?? 'Server error (${response.statusCode})';
+      final msg =
+          _extractErrorMessage(body) ?? 'Server error (${response.statusCode})';
       throw ApiException(msg, statusCode: response.statusCode);
     }
   }

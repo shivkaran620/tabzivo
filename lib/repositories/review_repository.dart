@@ -33,7 +33,8 @@ class ReviewRepositoryImpl implements ReviewRepository {
     int pageSize = 10,
   }) async {
     try {
-      final endpoint = '${ApiConstants.branchReviewsEndpoint(branchId)}?page=$page&pageSize=$pageSize';
+      final endpoint =
+          '${ApiConstants.branchReviewsEndpoint(branchId)}?page=$page&pageSize=$pageSize';
       final response = await _apiService.get(endpoint);
 
       if (response['data'] != null && response['data'] is List) {

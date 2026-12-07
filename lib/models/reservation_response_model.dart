@@ -38,20 +38,32 @@ class ReservationResponseModel {
   factory ReservationResponseModel.fromJson(Map<String, dynamic> json) {
     return ReservationResponseModel(
       id: json['id'] as String? ?? '',
-      branchId: json['branch_id'] as String? ?? json['branchId'] as String? ?? '',
+      branchId:
+          json['branch_id'] as String? ?? json['branchId'] as String? ?? '',
       tableId: json['table_id'] as String? ?? json['tableId'] as String?,
-      customerName: json['customer_name'] as String? ?? json['customerName'] as String? ?? '',
-      customerPhone: json['customer_phone'] as String? ?? json['customerPhone'] as String? ?? json['phone'] as String? ?? '',
-      customerEmail: json['customer_email'] as String? ?? json['customerEmail'] as String?,
-      partySize: (json['party_size'] as num?)?.toInt() ?? (json['partySize'] as num?)?.toInt() ?? 1,
-      bookingPeriod: json['booking_period'] as String? ?? json['bookingPeriod'] as String?,
+      customerName: json['customer_name'] as String? ??
+          json['customerName'] as String? ??
+          '',
+      customerPhone: json['customer_phone'] as String? ??
+          json['customerPhone'] as String? ??
+          json['phone'] as String? ??
+          '',
+      customerEmail:
+          json['customer_email'] as String? ?? json['customerEmail'] as String?,
+      partySize: (json['party_size'] as num?)?.toInt() ??
+          (json['partySize'] as num?)?.toInt() ??
+          1,
+      bookingPeriod:
+          json['booking_period'] as String? ?? json['bookingPeriod'] as String?,
       startTime: json['start_time'] as String? ?? json['startTime'] as String?,
       endTime: json['end_time'] as String? ?? json['endTime'] as String?,
       status: json['status'] as String? ?? 'confirmed',
-      depositAmount: json['deposit_amount'] as String? ?? json['depositAmount'] as String?,
+      depositAmount:
+          json['deposit_amount'] as String? ?? json['depositAmount'] as String?,
       notes: json['notes'] as String?,
       createdAt: json['created_at'] as String? ?? json['createdAt'] as String?,
-      tableNumber: json['table_number'] as String? ?? json['tableNumber'] as String?,
+      tableNumber:
+          json['table_number'] as String? ?? json['tableNumber'] as String?,
     );
   }
 
@@ -83,7 +95,20 @@ class ReservationResponseModel {
     if (timeToParse != null && timeToParse.isNotEmpty) {
       try {
         final dt = DateTime.parse(timeToParse).toLocal();
-        final months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        final months = [
+          'Jan',
+          'Feb',
+          'Mar',
+          'Apr',
+          'May',
+          'Jun',
+          'Jul',
+          'Aug',
+          'Sep',
+          'Oct',
+          'Nov',
+          'Dec'
+        ];
         dateStr = "${dt.day} ${months[dt.month - 1]} ${dt.year}";
         final hour = dt.hour % 12 == 0 ? 12 : dt.hour % 12;
         final minute = dt.minute.toString().padLeft(2, '0');
@@ -96,7 +121,9 @@ class ReservationResponseModel {
       id: id,
       name: customerName,
       email: customerEmail ?? '',
-      whatsappNumber: customerPhone.startsWith('+91') ? customerPhone : '+91 $customerPhone',
+      whatsappNumber: customerPhone.startsWith('+91')
+          ? customerPhone
+          : '+91 $customerPhone',
       numberOfPersons: partySize.toString(),
       bookingType: 'Advance',
       bookingDate: dateStr,

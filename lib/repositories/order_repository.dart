@@ -61,7 +61,8 @@ class OrderRepositoryImpl implements OrderRepository {
         body: body,
       );
 
-      if (response['data'] != null && response['data'] is Map<String, dynamic>) {
+      if (response['data'] != null &&
+          response['data'] is Map<String, dynamic>) {
         return response['data'] as Map<String, dynamic>;
       } else if (response.containsKey('data')) {
         return response;
@@ -95,11 +96,13 @@ class OrderRepositoryImpl implements OrderRepository {
     try {
       final queryParams = [
         'branchId=${Uri.encodeComponent(branchId)}',
-        if (customerId.isNotEmpty) 'customerId=${Uri.encodeComponent(customerId)}',
+        if (customerId.isNotEmpty)
+          'customerId=${Uri.encodeComponent(customerId)}',
         if (email.isNotEmpty) 'email=${Uri.encodeComponent(email)}',
       ];
 
-      final endpoint = '${ApiConstants.ordersEndpoint}?${queryParams.join('&')}';
+      final endpoint =
+          '${ApiConstants.ordersEndpoint}?${queryParams.join('&')}';
       final response = await _apiService.get(endpoint);
 
       if (response['data'] != null && response['data'] is List) {

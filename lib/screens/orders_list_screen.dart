@@ -94,10 +94,11 @@ class _OrdersListScreenState extends State<OrdersListScreen> {
                 ),
               ),
               const SizedBox(height: 14),
-
               Expanded(
                 child: _isLoading
-                    ? const Center(child: CircularProgressIndicator(color: Color(0xFFFF7A00)))
+                    ? const Center(
+                        child:
+                            CircularProgressIndicator(color: Color(0xFFFF7A00)))
                     : _orders.isEmpty
                         ? Center(
                             child: Column(
@@ -111,12 +112,16 @@ class _OrdersListScreenState extends State<OrdersListScreen> {
                                 const SizedBox(height: 12),
                                 const Text(
                                   'No past orders found.',
-                                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: Color(0xFF09202D)),
+                                  style: TextStyle(
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.bold,
+                                      color: Color(0xFF09202D)),
                                 ),
                                 const SizedBox(height: 4),
                                 const Text(
                                   'Your food orders will appear here.',
-                                  style: TextStyle(fontSize: 12, color: Color(0xFF667085)),
+                                  style: TextStyle(
+                                      fontSize: 12, color: Color(0xFF667085)),
                                 ),
                               ],
                             ),
@@ -128,7 +133,8 @@ class _OrdersListScreenState extends State<OrdersListScreen> {
                               physics: const BouncingScrollPhysics(),
                               itemCount: _orders.length,
                               itemBuilder: (context, index) {
-                                final order = _orders[index] as Map<String, dynamic>;
+                                final order =
+                                    _orders[index] as Map<String, dynamic>;
                                 return _buildOrderCard(order);
                               },
                             ),
@@ -177,7 +183,8 @@ class _OrdersListScreenState extends State<OrdersListScreen> {
                 ),
               ),
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                 decoration: BoxDecoration(
                   color: const Color(0xFFFFF7EE),
                   borderRadius: BorderRadius.circular(20),
@@ -197,7 +204,6 @@ class _OrdersListScreenState extends State<OrdersListScreen> {
           const SizedBox(height: 10),
           const Divider(height: 1, color: Color(0xFFEAECF0)),
           const SizedBox(height: 10),
-
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -207,12 +213,14 @@ class _OrdersListScreenState extends State<OrdersListScreen> {
               ),
               Text(
                 'Total: ₹${amount.toInt()}',
-                style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: Color(0xFF09202D)),
+                style: const TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.bold,
+                    color: Color(0xFF09202D)),
               ),
             ],
           ),
           const SizedBox(height: 12),
-
           SizedBox(
             width: double.infinity,
             child: OutlinedButton.icon(
@@ -226,14 +234,19 @@ class _OrdersListScreenState extends State<OrdersListScreen> {
                   ),
                 );
               },
-              icon: const Icon(Icons.star_rate_rounded, color: Color(0xFFFF7A00), size: 16),
+              icon: const Icon(Icons.star_rate_rounded,
+                  color: Color(0xFFFF7A00), size: 16),
               label: const Text(
                 'Write Order Review',
-                style: TextStyle(color: Color(0xFFFF7A00), fontSize: 13, fontWeight: FontWeight.bold),
+                style: TextStyle(
+                    color: Color(0xFFFF7A00),
+                    fontSize: 13,
+                    fontWeight: FontWeight.bold),
               ),
               style: OutlinedButton.styleFrom(
                 side: const BorderSide(color: Color(0xFFFF7A00), width: 1.2),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12)),
               ),
             ),
           ),

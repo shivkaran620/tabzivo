@@ -13,8 +13,10 @@ class ApiConstants {
 
   // Restaurant Catalog Endpoints
   static const String restaurantsEndpoint = '/dining/restaurants';
-  static String restaurantMenuEndpoint(String restaurantId) => '/dining/restaurants/$restaurantId/menu';
-  static String restaurantTablesEndpoint(String restaurantId) => '/dining/restaurants/$restaurantId/tables';
+  static String restaurantMenuEndpoint(String restaurantId) =>
+      '/dining/restaurants/$restaurantId/menu';
+  static String restaurantTablesEndpoint(String restaurantId) =>
+      '/dining/restaurants/$restaurantId/tables';
 
   // Reservation / Table Booking Endpoints
   static const String reservationsEndpoint = '/dining/reservations';
@@ -30,6 +32,8 @@ class ApiConstants {
   static const String favoritesToggleEndpoint = '/dining/favorites/toggle';
 
   // Reviews Endpoints
-  static String branchReviewsEndpoint(String branchId) => '/dining/restaurants/$branchId/reviews';
-  static String orderReviewEndpoint(String orderId) => '/dining/orders/$orderId/review';
+  static String branchReviewsEndpoint(String branchId) =>
+      '/dining/restaurants/$branchId/reviews';
+  static String orderReviewEndpoint(String orderId) =>
+      '/dining/orders/$orderId/review';
 }

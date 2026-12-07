@@ -27,7 +27,12 @@ class _RestaurantListScreenState extends State<RestaurantListScreen> {
   String _searchQuery = '';
   String _selectedCategory = 'All';
 
-  final List<String> _categories = ['All', 'Top Rated', 'Flagship', 'Quick Wait'];
+  final List<String> _categories = [
+    'All',
+    'Top Rated',
+    'Flagship',
+    'Quick Wait'
+  ];
 
   @override
   void initState() {
@@ -56,7 +61,8 @@ class _RestaurantListScreenState extends State<RestaurantListScreen> {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         title: const Text(
           'Logout',
-          style: TextStyle(fontWeight: FontWeight.bold, color: Color(0xFF09202D)),
+          style:
+              TextStyle(fontWeight: FontWeight.bold, color: Color(0xFF09202D)),
         ),
         content: const Text(
           'Are you sure you want to log out?',
@@ -65,7 +71,8 @@ class _RestaurantListScreenState extends State<RestaurantListScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(),
-            child: const Text('Cancel', style: TextStyle(color: Color(0xFF667085))),
+            child: const Text('Cancel',
+                style: TextStyle(color: Color(0xFF667085))),
           ),
           ElevatedButton(
             onPressed: () async {
@@ -156,7 +163,8 @@ class _RestaurantListScreenState extends State<RestaurantListScreen> {
           backgroundColor: const Color(0xFF09202D),
           selectedItemColor: const Color(0xFFFF7A00),
           unselectedItemColor: const Color(0xFF667085),
-          selectedLabelStyle: const TextStyle(fontWeight: FontWeight.bold, fontSize: 12),
+          selectedLabelStyle:
+              const TextStyle(fontWeight: FontWeight.bold, fontSize: 12),
           unselectedLabelStyle: const TextStyle(fontSize: 12),
           items: const [
             BottomNavigationBarItem(
@@ -215,10 +223,12 @@ class _RestaurantListScreenState extends State<RestaurantListScreen> {
                 controller: _searchController,
                 decoration: InputDecoration(
                   hintText: 'Search restaurants, branch or cuisine...',
-                  prefixIcon: const Icon(Icons.search, color: Color(0xFF667085)),
+                  prefixIcon:
+                      const Icon(Icons.search, color: Color(0xFF667085)),
                   suffixIcon: _searchQuery.isNotEmpty
                       ? IconButton(
-                          icon: const Icon(Icons.clear, color: Color(0xFF667085)),
+                          icon:
+                              const Icon(Icons.clear, color: Color(0xFF667085)),
                           onPressed: () => _searchController.clear(),
                         )
                       : null,
@@ -245,8 +255,11 @@ class _RestaurantListScreenState extends State<RestaurantListScreen> {
                       label: Text(
                         cat,
                         style: TextStyle(
-                          color: isSelected ? Colors.white : const Color(0xFF667085),
-                          fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+                          color: isSelected
+                              ? Colors.white
+                              : const Color(0xFF667085),
+                          fontWeight:
+                              isSelected ? FontWeight.bold : FontWeight.normal,
                           fontSize: 12,
                         ),
                       ),
@@ -310,7 +323,8 @@ class _RestaurantListScreenState extends State<RestaurantListScreen> {
                           ),
                           const SizedBox(height: 12),
                           Text(
-                            _viewModel.errorMessage ?? 'Failed to load restaurants.',
+                            _viewModel.errorMessage ??
+                                'Failed to load restaurants.',
                             textAlign: TextAlign.center,
                             style: const TextStyle(
                               fontSize: 14,
@@ -320,8 +334,10 @@ class _RestaurantListScreenState extends State<RestaurantListScreen> {
                           const SizedBox(height: 16),
                           ElevatedButton.icon(
                             onPressed: () => _viewModel.fetchRestaurants(),
-                            icon: const Icon(Icons.refresh, color: Colors.white),
-                            label: const Text('Retry', style: TextStyle(color: Colors.white)),
+                            icon:
+                                const Icon(Icons.refresh, color: Colors.white),
+                            label: const Text('Retry',
+                                style: TextStyle(color: Colors.white)),
                             style: ElevatedButton.styleFrom(
                               backgroundColor: const Color(0xFFFF7A00),
                               shape: RoundedRectangleBorder(
@@ -338,10 +354,14 @@ class _RestaurantListScreenState extends State<RestaurantListScreen> {
                 final filteredList = _viewModel.restaurants.where((r) {
                   // Search text filter
                   if (_searchQuery.isNotEmpty) {
-                    final nameMatch = r.restaurant.toLowerCase().contains(_searchQuery);
-                    final branchMatch = r.branch.toLowerCase().contains(_searchQuery);
-                    final addressMatch = r.address.toLowerCase().contains(_searchQuery);
-                    if (!nameMatch && !branchMatch && !addressMatch) return false;
+                    final nameMatch =
+                        r.restaurant.toLowerCase().contains(_searchQuery);
+                    final branchMatch =
+                        r.branch.toLowerCase().contains(_searchQuery);
+                    final addressMatch =
+                        r.address.toLowerCase().contains(_searchQuery);
+                    if (!nameMatch && !branchMatch && !addressMatch)
+                      return false;
                   }
 
                   // Category filter
@@ -383,7 +403,8 @@ class _RestaurantListScreenState extends State<RestaurantListScreen> {
                   onRefresh: () => _viewModel.fetchRestaurants(),
                   color: const Color(0xFFFF7A00),
                   child: ListView.builder(
-                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 16, vertical: 20),
                     itemCount: filteredList.length,
                     itemBuilder: (context, index) {
                       final restaurant = filteredList[index];
@@ -423,7 +444,8 @@ class _RestaurantListScreenState extends State<RestaurantListScreen> {
         borderRadius: BorderRadius.circular(20),
         child: InkWell(
           borderRadius: BorderRadius.circular(20),
-          onTap: () => _openTableBookingScreen(displayName, branchId: restaurant.id.isNotEmpty ? restaurant.id : null),
+          onTap: () => _openTableBookingScreen(displayName,
+              branchId: restaurant.id.isNotEmpty ? restaurant.id : null),
           child: Padding(
             padding: const EdgeInsets.all(16),
             child: Column(
@@ -447,7 +469,9 @@ class _RestaurantListScreenState extends State<RestaurantListScreen> {
                           ],
                         ),
                         borderRadius: BorderRadius.circular(16),
-                        border: Border.all(color: const Color(0xFFFF7A00).withValues(alpha: 0.3)),
+                        border: Border.all(
+                            color:
+                                const Color(0xFFFF7A00).withValues(alpha: 0.3)),
                       ),
                       child: const Center(
                         child: Icon(
@@ -480,19 +504,23 @@ class _RestaurantListScreenState extends State<RestaurantListScreen> {
                                 ),
                               ),
                               Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 8, vertical: 3),
                                 decoration: BoxDecoration(
                                   color: const Color(0xFFFFF8E7),
                                   borderRadius: BorderRadius.circular(8),
-                                  border: Border.all(color: const Color(0xFFFFE082), width: 1),
+                                  border: Border.all(
+                                      color: const Color(0xFFFFE082), width: 1),
                                 ),
                                 child: Row(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
-                                    const Icon(Icons.star_rounded, color: Colors.amber, size: 16),
+                                    const Icon(Icons.star_rounded,
+                                        color: Colors.amber, size: 16),
                                     const SizedBox(width: 3),
                                     Text(
-                                      restaurant.averageRating.toStringAsFixed(1),
+                                      restaurant.averageRating
+                                          .toStringAsFixed(1),
                                       style: const TextStyle(
                                         fontSize: 12,
                                         fontWeight: FontWeight.bold,
@@ -525,7 +553,8 @@ class _RestaurantListScreenState extends State<RestaurantListScreen> {
                           const SizedBox(height: 6),
                           Row(
                             children: [
-                              const Icon(Icons.location_on_outlined, color: Color(0xFF667085), size: 15),
+                              const Icon(Icons.location_on_outlined,
+                                  color: Color(0xFF667085), size: 15),
                               const SizedBox(width: 4),
                               Expanded(
                                 child: Text(
@@ -581,7 +610,8 @@ class _RestaurantListScreenState extends State<RestaurantListScreen> {
                   runSpacing: 8,
                   children: [
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 10, vertical: 5),
                       decoration: BoxDecoration(
                         color: const Color(0xFFEAF7ED),
                         borderRadius: BorderRadius.circular(10),
@@ -606,13 +636,14 @@ class _RestaurantListScreenState extends State<RestaurantListScreen> {
                         ],
                       ),
                     ),
-
                     Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         OutlinedButton.icon(
-                          onPressed: () => _openMenuScreen(displayName, restaurantId: restaurant.id),
-                          icon: const Icon(Icons.restaurant_menu_rounded, size: 15, color: Color(0xFFFF7A00)),
+                          onPressed: () => _openMenuScreen(displayName,
+                              restaurantId: restaurant.id),
+                          icon: const Icon(Icons.restaurant_menu_rounded,
+                              size: 15, color: Color(0xFFFF7A00)),
                           label: const Text(
                             'Menu',
                             style: TextStyle(
@@ -622,8 +653,10 @@ class _RestaurantListScreenState extends State<RestaurantListScreen> {
                             ),
                           ),
                           style: OutlinedButton.styleFrom(
-                            side: const BorderSide(color: Color(0xFFFF7A00), width: 1.2),
-                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                            side: const BorderSide(
+                                color: Color(0xFFFF7A00), width: 1.2),
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 10, vertical: 6),
                             minimumSize: const Size(0, 36),
                             tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                             shape: RoundedRectangleBorder(
@@ -633,8 +666,12 @@ class _RestaurantListScreenState extends State<RestaurantListScreen> {
                         ),
                         const SizedBox(width: 8),
                         ElevatedButton.icon(
-                          onPressed: () => _openTableBookingScreen(displayName, branchId: restaurant.id.isNotEmpty ? restaurant.id : null),
-                          icon: const Icon(Icons.event_seat_rounded, size: 15, color: Colors.white),
+                          onPressed: () => _openTableBookingScreen(displayName,
+                              branchId: restaurant.id.isNotEmpty
+                                  ? restaurant.id
+                                  : null),
+                          icon: const Icon(Icons.event_seat_rounded,
+                              size: 15, color: Colors.white),
                           label: const Text(
                             'Book Table',
                             style: TextStyle(
@@ -646,7 +683,8 @@ class _RestaurantListScreenState extends State<RestaurantListScreen> {
                           style: ElevatedButton.styleFrom(
                             backgroundColor: const Color(0xFFFF7A00),
                             elevation: 0,
-                            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 12, vertical: 6),
                             minimumSize: const Size(0, 36),
                             tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                             shape: RoundedRectangleBorder(

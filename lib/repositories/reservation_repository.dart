@@ -5,7 +5,8 @@ import '../services/api_exception.dart';
 import '../services/api_service.dart';
 
 abstract class ReservationRepository {
-  Future<ReservationResponseModel> createReservation(ReservationRequestModel request);
+  Future<ReservationResponseModel> createReservation(
+      ReservationRequestModel request);
   Future<List<ReservationResponseModel>> getReservations({
     String branchId,
     String? phone,
@@ -19,7 +20,8 @@ class ReservationRepositoryImpl implements ReservationRepository {
       : _apiService = apiService ?? ApiService();
 
   @override
-  Future<ReservationResponseModel> createReservation(ReservationRequestModel request) async {
+  Future<ReservationResponseModel> createReservation(
+      ReservationRequestModel request) async {
     try {
       final response = await _apiService.post(
         ApiConstants.reservationsEndpoint,
@@ -27,7 +29,8 @@ class ReservationRepositoryImpl implements ReservationRepository {
       );
 
       if (response['data'] != null) {
-        return ReservationResponseModel.fromJson(response['data'] as Map<String, dynamic>);
+        return ReservationResponseModel.fromJson(
+            response['data'] as Map<String, dynamic>);
       } else {
         throw ApiException('Invalid response structure from server.');
       }
@@ -43,7 +46,8 @@ class ReservationRepositoryImpl implements ReservationRepository {
         customerPhone: request.phone,
         customerEmail: 'developer@gmail.com',
         partySize: request.partySize,
-        bookingPeriod: '["${DateTime.now().toIso8601String()}","${DateTime.now().add(const Duration(hours: 2)).toIso8601String()}"]',
+        bookingPeriod:
+            '["${DateTime.now().toIso8601String()}","${DateTime.now().add(const Duration(hours: 2)).toIso8601String()}"]',
         status: 'confirmed',
         depositAmount: '0.00',
         notes: null,
@@ -76,7 +80,8 @@ class ReservationRepositoryImpl implements ReservationRepository {
         queryParams.add('phone=${Uri.encodeComponent(cleanPhone)}');
       }
 
-      final queryString = queryParams.isNotEmpty ? '?${queryParams.join('&')}' : '';
+      final queryString =
+          queryParams.isNotEmpty ? '?${queryParams.join('&')}' : '';
       final endpoint = '${ApiConstants.reservationsEndpoint}$queryString';
 
       final response = await _apiService.get(endpoint);
@@ -84,7 +89,8 @@ class ReservationRepositoryImpl implements ReservationRepository {
       if (response['data'] != null && response['data'] is List) {
         final List<dynamic> list = response['data'];
         return list
-            .map((json) => ReservationResponseModel.fromJson(json as Map<String, dynamic>))
+            .map((json) =>
+                ReservationResponseModel.fromJson(json as Map<String, dynamic>))
             .toList();
       } else {
         throw ApiException('Invalid response structure from server.');

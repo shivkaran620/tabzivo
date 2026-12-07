@@ -22,7 +22,9 @@ class RestaurantRepositoryImpl implements RestaurantRepository {
 
     if (response['data'] != null && response['data'] is List) {
       final List<dynamic> list = response['data'];
-      return list.map((json) => RestaurantModel.fromJson(json as Map<String, dynamic>)).toList();
+      return list
+          .map((json) => RestaurantModel.fromJson(json as Map<String, dynamic>))
+          .toList();
     } else {
       throw Exception('Invalid response structure from server.');
     }
@@ -34,7 +36,8 @@ class RestaurantRepositoryImpl implements RestaurantRepository {
       final endpoint = ApiConstants.restaurantMenuEndpoint(restaurantId);
       final response = await _apiService.get(endpoint);
 
-      if (response['data'] != null && response['data'] is Map<String, dynamic>) {
+      if (response['data'] != null &&
+          response['data'] is Map<String, dynamic>) {
         return response['data'] as Map<String, dynamic>;
       } else {
         throw ApiException('Invalid menu response structure from server.');
@@ -54,7 +57,8 @@ class RestaurantRepositoryImpl implements RestaurantRepository {
             'name': 'Masala Papad',
             'price': 50,
             'category': 'Food',
-            'description': 'Crisp roasted papad garnished with diced onions, juicy tomatoes, fresh coriander and chatpata chaat masala'
+            'description':
+                'Crisp roasted papad garnished with diced onions, juicy tomatoes, fresh coriander and chatpata chaat masala'
           }
         ]
       };

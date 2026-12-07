@@ -40,21 +40,25 @@ class _MenuScreenState extends State<MenuScreen> {
   }
 
   Future<void> _fetchMenu() async {
-    final restaurantId = widget.restaurantId ?? '11fa80f5-c3a1-41d5-9f6c-d4cd123fe851';
+    final restaurantId =
+        widget.restaurantId ?? '11fa80f5-c3a1-41d5-9f6c-d4cd123fe851';
     await AppState().loadRestaurantMenu(restaurantId);
   }
 
   String _getRestaurantName(AppState appState) {
-    if (widget.restaurantName != null && widget.restaurantName!.trim().isNotEmpty) {
+    if (widget.restaurantName != null &&
+        widget.restaurantName!.trim().isNotEmpty) {
       return widget.restaurantName!;
     }
     if (widget.booking != null && widget.booking!.restaurantName.isNotEmpty) {
       return widget.booking!.restaurantName;
     }
-    if (appState.activeBooking != null && appState.activeBooking!.restaurantName.isNotEmpty) {
+    if (appState.activeBooking != null &&
+        appState.activeBooking!.restaurantName.isNotEmpty) {
       return appState.activeBooking!.restaurantName;
     }
-    if (appState.selectedRestaurantName != null && appState.selectedRestaurantName!.isNotEmpty) {
+    if (appState.selectedRestaurantName != null &&
+        appState.selectedRestaurantName!.isNotEmpty) {
       return appState.selectedRestaurantName!;
     }
     return 'The Food House';
@@ -88,11 +92,16 @@ class _MenuScreenState extends State<MenuScreen> {
         // Group items by category or filter by selected category
         final List<FoodItemModel> filteredItems = _selectedCategory == 'All'
             ? allItems
-            : allItems.where((item) => item.category == _selectedCategory).toList();
+            : allItems
+                .where((item) => item.category == _selectedCategory)
+                .toList();
 
-        final startersList = allItems.where((item) => item.category == 'Starters').toList();
-        final mainCourseList = allItems.where((item) => item.category == 'Main Course').toList();
-        final pizzaList = allItems.where((item) => item.category == 'Pizza').toList();
+        final startersList =
+            allItems.where((item) => item.category == 'Starters').toList();
+        final mainCourseList =
+            allItems.where((item) => item.category == 'Main Course').toList();
+        final pizzaList =
+            allItems.where((item) => item.category == 'Pizza').toList();
 
         return Scaffold(
           backgroundColor: const Color(0xFF09202D),
@@ -102,11 +111,13 @@ class _MenuScreenState extends State<MenuScreen> {
               children: [
                 // App Header
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
                   child: Row(
                     children: [
                       IconButton(
-                        icon: const Icon(Icons.arrow_back_rounded, color: Colors.white, size: 24),
+                        icon: const Icon(Icons.arrow_back_rounded,
+                            color: Colors.white, size: 24),
                         onPressed: () {
                           if (Navigator.of(context).canPop()) {
                             Navigator.of(context).pop();
@@ -122,13 +133,15 @@ class _MenuScreenState extends State<MenuScreen> {
                         ),
                       ),
                       IconButton(
-                        icon: const Icon(Icons.search_rounded, color: Colors.white, size: 24),
+                        icon: const Icon(Icons.search_rounded,
+                            color: Colors.white, size: 24),
                         onPressed: () {},
                       ),
                       Stack(
                         children: [
                           IconButton(
-                            icon: const Icon(Icons.shopping_cart_outlined, color: Colors.white, size: 24),
+                            icon: const Icon(Icons.shopping_cart_outlined,
+                                color: Colors.white, size: 24),
                             onPressed: _navigateToCart,
                           ),
                           if (totalCartItems > 0)
@@ -156,19 +169,22 @@ class _MenuScreenState extends State<MenuScreen> {
 
                 // Restaurant Name & Token Header Bar
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
                   child: Row(
                     children: [
                       Expanded(
                         child: Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 12, vertical: 8),
                           decoration: BoxDecoration(
                             color: Colors.white,
                             borderRadius: BorderRadius.circular(14),
                           ),
                           child: Row(
                             children: [
-                              const Icon(Icons.storefront_outlined, color: Color(0xFFFF7A00), size: 20),
+                              const Icon(Icons.storefront_outlined,
+                                  color: Color(0xFFFF7A00), size: 20),
                               const SizedBox(width: 8),
                               Expanded(
                                 child: Text(
@@ -181,7 +197,8 @@ class _MenuScreenState extends State<MenuScreen> {
                                   overflow: TextOverflow.ellipsis,
                                 ),
                               ),
-                              const Icon(Icons.check_circle, color: Color(0xFF27AE60), size: 16),
+                              const Icon(Icons.check_circle,
+                                  color: Color(0xFF27AE60), size: 16),
                             ],
                           ),
                         ),
@@ -190,7 +207,8 @@ class _MenuScreenState extends State<MenuScreen> {
 
                       // Right Green Token Badge
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 12, vertical: 6),
                         decoration: BoxDecoration(
                           color: const Color(0xFF1E8E3E),
                           borderRadius: BorderRadius.circular(14),
@@ -199,7 +217,9 @@ class _MenuScreenState extends State<MenuScreen> {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             Text(
-                              activeBooking.tableNumber != null ? 'Table' : 'Token',
+                              activeBooking.tableNumber != null
+                                  ? 'Table'
+                                  : 'Token',
                               style: const TextStyle(
                                 fontSize: 9,
                                 fontWeight: FontWeight.w600,
@@ -207,7 +227,8 @@ class _MenuScreenState extends State<MenuScreen> {
                               ),
                             ),
                             Text(
-                              activeBooking.tableNumber ?? activeBooking.tokenNumber,
+                              activeBooking.tableNumber ??
+                                  activeBooking.tokenNumber,
                               style: const TextStyle(
                                 fontSize: 14,
                                 fontWeight: FontWeight.w900,
@@ -247,7 +268,8 @@ class _MenuScreenState extends State<MenuScreen> {
                             itemCount: _categories.length,
                             itemBuilder: (context, index) {
                               final category = _categories[index];
-                              final isSelected = category['name'] == _selectedCategory;
+                              final isSelected =
+                                  category['name'] == _selectedCategory;
                               return GestureDetector(
                                 onTap: () {
                                   setState(() {
@@ -258,17 +280,25 @@ class _MenuScreenState extends State<MenuScreen> {
                                   duration: const Duration(milliseconds: 200),
                                   width: 66,
                                   margin: const EdgeInsets.only(right: 10),
-                                  padding: const EdgeInsets.symmetric(vertical: 8),
+                                  padding:
+                                      const EdgeInsets.symmetric(vertical: 8),
                                   decoration: BoxDecoration(
                                     borderRadius: BorderRadius.circular(16),
                                     gradient: isSelected
                                         ? const LinearGradient(
-                                            colors: [Color(0xFFFF7A00), Color(0xFFFF5500)],
+                                            colors: [
+                                              Color(0xFFFF7A00),
+                                              Color(0xFFFF5500)
+                                            ],
                                           )
                                         : null,
-                                    color: isSelected ? null : const Color(0xFFFFF7EE),
+                                    color: isSelected
+                                        ? null
+                                        : const Color(0xFFFFF7EE),
                                     border: Border.all(
-                                      color: isSelected ? Colors.transparent : const Color(0xFFFFEAD5),
+                                      color: isSelected
+                                          ? Colors.transparent
+                                          : const Color(0xFFFFEAD5),
                                       width: 1,
                                     ),
                                   ),
@@ -278,7 +308,9 @@ class _MenuScreenState extends State<MenuScreen> {
                                       Icon(
                                         category['icon'] as IconData,
                                         size: 24,
-                                        color: isSelected ? Colors.white : const Color(0xFFFF7A00),
+                                        color: isSelected
+                                            ? Colors.white
+                                            : const Color(0xFFFF7A00),
                                       ),
                                       const SizedBox(height: 4),
                                       Text(
@@ -288,7 +320,9 @@ class _MenuScreenState extends State<MenuScreen> {
                                         style: TextStyle(
                                           fontSize: 11,
                                           fontWeight: FontWeight.bold,
-                                          color: isSelected ? Colors.white : const Color(0xFF09202D),
+                                          color: isSelected
+                                              ? Colors.white
+                                              : const Color(0xFF09202D),
                                         ),
                                       ),
                                     ],
@@ -305,37 +339,44 @@ class _MenuScreenState extends State<MenuScreen> {
                           child: _selectedCategory == 'All'
                               ? ListView(
                                   physics: const BouncingScrollPhysics(),
-                                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 16),
                                   children: [
                                     if (startersList.isNotEmpty) ...[
                                       _buildSectionHeader('Starters'),
                                       const SizedBox(height: 10),
-                                      ...startersList.map((item) => _buildFoodCard(item)),
+                                      ...startersList
+                                          .map((item) => _buildFoodCard(item)),
                                       const SizedBox(height: 20),
                                     ],
                                     if (mainCourseList.isNotEmpty) ...[
                                       _buildSectionHeader('Main Course'),
                                       const SizedBox(height: 10),
-                                      ...mainCourseList.map((item) => _buildFoodCard(item)),
+                                      ...mainCourseList
+                                          .map((item) => _buildFoodCard(item)),
                                       const SizedBox(height: 20),
                                     ],
                                     if (pizzaList.isNotEmpty) ...[
                                       _buildSectionHeader('Pizza'),
                                       const SizedBox(height: 10),
-                                      ...pizzaList.map((item) => _buildFoodCard(item)),
+                                      ...pizzaList
+                                          .map((item) => _buildFoodCard(item)),
                                       const SizedBox(height: 20),
                                     ],
                                   ],
                                 )
                               : ListView.builder(
                                   physics: const BouncingScrollPhysics(),
-                                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 16),
                                   itemCount: filteredItems.length + 1,
                                   itemBuilder: (context, index) {
                                     if (index == 0) {
                                       return Padding(
-                                        padding: const EdgeInsets.only(bottom: 12),
-                                        child: _buildSectionHeader(_selectedCategory),
+                                        padding:
+                                            const EdgeInsets.only(bottom: 12),
+                                        child: _buildSectionHeader(
+                                            _selectedCategory),
                                       );
                                     }
                                     final item = filteredItems[index - 1];
@@ -354,7 +395,8 @@ class _MenuScreenState extends State<MenuScreen> {
           // Bottom Floating Cart Bar
           bottomNavigationBar: totalCartItems > 0
               ? Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
                   decoration: const BoxDecoration(
                     color: Color(0xFF09202D),
                     borderRadius: BorderRadius.only(
@@ -374,28 +416,33 @@ class _MenuScreenState extends State<MenuScreen> {
                       children: [
                         Row(
                           children: [
-                            const Icon(Icons.shopping_cart_outlined, color: Color(0xFFFF7A00), size: 26),
+                            const Icon(Icons.shopping_cart_outlined,
+                                color: Color(0xFFFF7A00), size: 26),
                             const SizedBox(width: 12),
                             Row(
                               children: [
                                 Text(
                                   '$totalCartItems Items',
-                                  style: const TextStyle(fontSize: 14, color: Colors.white),
+                                  style: const TextStyle(
+                                      fontSize: 14, color: Colors.white),
                                 ),
                                 const Text(
                                   '  |  ',
-                                  style: TextStyle(color: Colors.white54, fontSize: 14),
+                                  style: TextStyle(
+                                      color: Colors.white54, fontSize: 14),
                                 ),
                                 Text(
                                   '₹${totalCartAmount.toInt()}',
-                                  style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.white),
+                                  style: const TextStyle(
+                                      fontSize: 18,
+                                      fontWeight: FontWeight.bold,
+                                      color: Colors.white),
                                 ),
                               ],
                             ),
                           ],
                         ),
                         const Spacer(),
-
                         Container(
                           height: 46,
                           decoration: BoxDecoration(
@@ -409,17 +456,23 @@ class _MenuScreenState extends State<MenuScreen> {
                             style: ElevatedButton.styleFrom(
                               backgroundColor: Colors.transparent,
                               shadowColor: Colors.transparent,
-                              padding: const EdgeInsets.symmetric(horizontal: 20),
-                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                              padding:
+                                  const EdgeInsets.symmetric(horizontal: 20),
+                              shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(16)),
                             ),
                             child: const Row(
                               children: [
                                 Text(
                                   'View Cart',
-                                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: Colors.white),
+                                  style: TextStyle(
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.bold,
+                                      color: Colors.white),
                                 ),
                                 SizedBox(width: 6),
-                                Icon(Icons.arrow_forward_rounded, color: Colors.white, size: 18),
+                                Icon(Icons.arrow_forward_rounded,
+                                    color: Colors.white, size: 18),
                               ],
                             ),
                           ),
@@ -521,7 +574,8 @@ class _MenuScreenState extends State<MenuScreen> {
                     Container(
                       padding: const EdgeInsets.all(2),
                       decoration: BoxDecoration(
-                        border: Border.all(color: const Color(0xFF27AE60), width: 1.5),
+                        border: Border.all(
+                            color: const Color(0xFF27AE60), width: 1.5),
                         borderRadius: BorderRadius.circular(4),
                       ),
                       child: const CircleAvatar(
@@ -577,13 +631,16 @@ class _MenuScreenState extends State<MenuScreen> {
                             AppState().updateItemQuantity(item.id, 1);
                           },
                           style: OutlinedButton.styleFrom(
-                            side: const BorderSide(color: Color(0xFFFF7A00), width: 1.5),
-                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                            side: const BorderSide(
+                                color: Color(0xFFFF7A00), width: 1.5),
+                            shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(10)),
                             padding: const EdgeInsets.symmetric(horizontal: 14),
                           ),
                           child: const Row(
                             children: [
-                              Icon(Icons.add_rounded, size: 16, color: Color(0xFFFF7A00)),
+                              Icon(Icons.add_rounded,
+                                  size: 16, color: Color(0xFFFF7A00)),
                               SizedBox(width: 2),
                               Text(
                                 'Add',
@@ -604,7 +661,8 @@ class _MenuScreenState extends State<MenuScreen> {
                         decoration: BoxDecoration(
                           color: const Color(0xFFFFF7EE),
                           borderRadius: BorderRadius.circular(10),
-                          border: Border.all(color: const Color(0xFFFF7A00), width: 1.2),
+                          border: Border.all(
+                              color: const Color(0xFFFF7A00), width: 1.2),
                         ),
                         child: Row(
                           children: [
@@ -612,10 +670,12 @@ class _MenuScreenState extends State<MenuScreen> {
                               onTap: () {
                                 AppState().updateItemQuantity(item.id, -1);
                               },
-                              child: const Icon(Icons.remove_rounded, color: Color(0xFFFF7A00), size: 18),
+                              child: const Icon(Icons.remove_rounded,
+                                  color: Color(0xFFFF7A00), size: 18),
                             ),
                             Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: 10),
+                              padding:
+                                  const EdgeInsets.symmetric(horizontal: 10),
                               child: Text(
                                 '${item.quantity}',
                                 style: const TextStyle(
@@ -629,7 +689,8 @@ class _MenuScreenState extends State<MenuScreen> {
                               onTap: () {
                                 AppState().updateItemQuantity(item.id, 1);
                               },
-                              child: const Icon(Icons.add_rounded, color: Color(0xFFFF7A00), size: 18),
+                              child: const Icon(Icons.add_rounded,
+                                  color: Color(0xFFFF7A00), size: 18),
                             ),
                           ],
                         ),

@@ -4,6 +4,7 @@ import '../models/reservation_request_model.dart';
 import '../models/restaurant_table_model.dart';
 import '../repositories/reservation_repository.dart';
 import '../repositories/restaurant_repository.dart';
+import '../repositories/queue_repository.dart';
 import '../services/app_state.dart';
 import '../services/session_manager.dart';
 import '../widgets/custom_painters.dart';
@@ -13,7 +14,7 @@ import 'confirmation_screen.dart';
 class BookingScreen extends StatefulWidget {
   final String restaurantName;
   final String branchId;
-  
+
   const BookingScreen({
     super.key,
     this.restaurantName = 'The Food House',
@@ -37,11 +38,14 @@ class _BookingScreenState extends State<BookingScreen> {
 
   // Text Controllers
   final TextEditingController _nameController = TextEditingController(text: '');
-  final TextEditingController _emailController = TextEditingController(text: '');
-  final TextEditingController _phoneController = TextEditingController(text: '');
+  final TextEditingController _emailController =
+      TextEditingController(text: '');
+  final TextEditingController _phoneController =
+      TextEditingController(text: '');
   final TextEditingController _dateController = TextEditingController(text: '');
   final TextEditingController _timeController = TextEditingController(text: '');
-  final TextEditingController _specialRequestController = TextEditingController();
+  final TextEditingController _specialRequestController =
+      TextEditingController();
 
   int _numberOfPersons = 4;
 
@@ -54,10 +58,12 @@ class _BookingScreenState extends State<BookingScreen> {
 
   Future<void> _fetchTables() async {
     try {
-      final tables = await RestaurantRepositoryImpl().getRestaurantTables(widget.branchId);
+      final tables =
+          await RestaurantRepositoryImpl().getRestaurantTables(widget.branchId);
       if (mounted) {
         setState(() {
-          _availableTables = tables.where((t) => t.status == 'available').toList();
+          _availableTables =
+              tables.where((t) => t.status == 'available').toList();
         });
       }
     } catch (_) {}
@@ -118,54 +124,100 @@ class _BookingScreenState extends State<BookingScreen> {
         final now = DateTime.now();
         final date = _selectedDate ?? now.add(const Duration(days: 1));
         final time = _selectedTime ?? const TimeOfDay(hour: 19, minute: 30);
-        reservationDateTime = DateTime(date.year, date.month, date.day, time.hour, time.minute);
+        reservationDateTime =
+            DateTime(date.year, date.month, date.day, time.hour, time.minute);
       } else {
         reservationDateTime = DateTime.now();
       }
 
-      final String reservationTimeIso = reservationDateTime.toUtc().toIso8601String();
+      final String reservationTimeIso =
+          reservationDateTime.toUtc().toIso8601String();
 
-      final request = ReservationRequestModel(
-        branchId: widget.branchId,
-        customerName: _nameController.text.trim(),
-        phone: _phoneController.text.trim(),
-        partySize: _numberOfPersons,
-        reservationTime: reservationTimeIso,
-        tableId: _selectedTableId,
-      );
+      if (_bookingType == 'Advance') {
+        final request = ReservationRequestModel(
+          branchId: widget.branchId,
+          customerName: _nameController.text.trim(),
+          phone: _phoneController.text.trim(),
+          partySize: _numberOfPersons,
+          reservationTime: reservationTimeIso,
+          tableId: _selectedTableId,
+        );
 
-      final response = await ReservationRepositoryImpl().createReservation(request);
+        final response =
+            await ReservationRepositoryImpl().createReservation(request);
 
-      if (!mounted) return;
+        if (!mounted) return;
 
-      final booking = AppState().createBooking(
-        id: response.id,
-        name: response.customerName.isNotEmpty ? response.customerName : _nameController.text.trim(),
-        email: (response.customerEmail != null && response.customerEmail!.isNotEmpty)
-            ? response.customerEmail!
-            : _emailController.text.trim(),
-        whatsappNumber: response.customerPhone.isNotEmpty
-            ? (response.customerPhone.startsWith('+91')
-                ? response.customerPhone
-                : '+91 ${response.customerPhone}')
-            : '+91 ${_phoneController.text.trim()}',
-        numberOfPersons: response.partySize > 0 ? response.partySize.toString() : _numberOfPersons.toString(),
-        bookingType: _bookingType,
-        bookingDate: _bookingType == 'Advance' ? _dateController.text : 'Today',
-        bookingTime: _bookingType == 'Advance' ? _timeController.text : null,
-        specialRequest: _specialRequestController.text.trim().isNotEmpty
-            ? _specialRequestController.text.trim()
-            : null,
-        restaurantName: widget.restaurantName,
-        tableNumber: response.tableNumber ?? 'Table 10',
-        status: response.status,
-      );
+        final booking = AppState().createBooking(
+          id: response.id,
+          name: response.customerName.isNotEmpty
+              ? response.customerName
+              : _nameController.text.trim(),
+          email: (response.customerEmail != null &&
+                  response.customerEmail!.isNotEmpty)
+              ? response.customerEmail!
+              : _emailController.text.trim(),
+          whatsappNumber: response.customerPhone.isNotEmpty
+              ? (response.customerPhone.startsWith('+91')
+                  ? response.customerPhone
+                  : '+91 ${response.customerPhone}')
+              : '+91 ${_phoneController.text.trim()}',
+          numberOfPersons: response.partySize > 0
+              ? response.partySize.toString()
+              : _numberOfPersons.toString(),
+          bookingType: _bookingType,
+          bookingDate: _dateController.text,
+          bookingTime: _timeController.text,
+          specialRequest: _specialRequestController.text.trim().isNotEmpty
+              ? _specialRequestController.text.trim()
+              : null,
+          restaurantName: widget.restaurantName,
+          tableNumber: response.tableNumber ?? 'T000',
+          status: response.status,
+        );
 
-      Navigator.of(context).push(
-        MaterialPageRoute(
-          builder: (context) => ConfirmationScreen(booking: booking),
-        ),
-      );
+        Navigator.of(context).push(
+          MaterialPageRoute(
+            builder: (context) => ConfirmationScreen(booking: booking),
+          ),
+        );
+      } else {
+        // Today (Live Queue)
+        final repo = QueueRepositoryImpl();
+        final response = await repo.joinQueue(
+          branchId: widget.branchId,
+          guestName: _nameController.text.trim(),
+          phone: _phoneController.text.trim(),
+          partySize: _numberOfPersons,
+        );
+
+        if (!mounted) return;
+
+        final booking = AppState().createBooking(
+          id: response['id'] ?? '',
+          name: response['customer_name'] ?? _nameController.text.trim(),
+          email: _emailController.text.trim(),
+          whatsappNumber: response['customer_phone'] ??
+              '+91 ${_phoneController.text.trim()}',
+          numberOfPersons:
+              (response['party_size'] ?? _numberOfPersons).toString(),
+          bookingType: _bookingType,
+          bookingDate: 'Today',
+          bookingTime: null,
+          specialRequest: _specialRequestController.text.trim().isNotEmpty
+              ? _specialRequestController.text.trim()
+              : null,
+          restaurantName: widget.restaurantName,
+          tableNumber: response['ticket_number'] ?? 'Q-000',
+          status: response['status'] ?? 'waiting',
+        );
+
+        Navigator.of(context).push(
+          MaterialPageRoute(
+            builder: (context) => ConfirmationScreen(booking: booking),
+          ),
+        );
+      }
     } catch (e) {
       if (!mounted) return;
       _showErrorDialog(e.toString());
@@ -189,7 +241,10 @@ class _BookingScreenState extends State<BookingScreen> {
             SizedBox(width: 10),
             Text(
               'Booking Error',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Color(0xFF09202D)),
+              style: TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                  color: Color(0xFF09202D)),
             ),
           ],
         ),
@@ -200,7 +255,9 @@ class _BookingScreenState extends State<BookingScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(),
-            child: const Text('OK', style: TextStyle(color: Color(0xFFFF7A00), fontWeight: FontWeight.bold)),
+            child: const Text('OK',
+                style: TextStyle(
+                    color: Color(0xFFFF7A00), fontWeight: FontWeight.bold)),
           ),
         ],
       ),
@@ -229,7 +286,8 @@ class _BookingScreenState extends State<BookingScreen> {
     if (picked != null) {
       setState(() {
         _selectedDate = picked;
-        _dateController.text = "${_getWeekday(picked.weekday)}, ${picked.day} ${_getMonth(picked.month)} ${picked.year}";
+        _dateController.text =
+            "${_getWeekday(picked.weekday)}, ${picked.day} ${_getMonth(picked.month)} ${picked.year}";
       });
     }
   }
@@ -240,7 +298,20 @@ class _BookingScreenState extends State<BookingScreen> {
   }
 
   String _getMonth(int month) {
-    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const months = [
+      'Jan',
+      'Feb',
+      'Mar',
+      'Apr',
+      'May',
+      'Jun',
+      'Jul',
+      'Aug',
+      'Sep',
+      'Oct',
+      'Nov',
+      'Dec'
+    ];
     return months[month - 1];
   }
 
@@ -281,7 +352,8 @@ class _BookingScreenState extends State<BookingScreen> {
             children: [
               // Header section with Logo
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
                 child: Row(
                   children: [
                     IconButton(
@@ -312,14 +384,16 @@ class _BookingScreenState extends State<BookingScreen> {
               // Advance Booking Banner Header (Shown when Advance Booking selected)
               if (_bookingType == 'Advance') ...[
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 10),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 24, vertical: 10),
                   child: Row(
                     children: [
                       Container(
                         width: 52,
                         height: 52,
                         decoration: BoxDecoration(
-                          color: const Color(0xFFFF7A00).withValues(alpha: 0.15),
+                          color:
+                              const Color(0xFFFF7A00).withValues(alpha: 0.15),
                           borderRadius: BorderRadius.circular(16),
                           border: Border.all(
                             color: const Color(0xFFFF7A00),
@@ -477,7 +551,6 @@ class _BookingScreenState extends State<BookingScreen> {
                               ),
                             ),
                             const SizedBox(height: 16),
-
                             _buildLabelAndField(
                               label: 'Select Time',
                               icon: Icons.access_time_outlined,
@@ -509,13 +582,16 @@ class _BookingScreenState extends State<BookingScreen> {
                             icon: Icons.groups_outlined,
                             child: Container(
                               height: 52,
-                              padding: const EdgeInsets.symmetric(horizontal: 12),
+                              padding:
+                                  const EdgeInsets.symmetric(horizontal: 12),
                               decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(14),
-                                border: Border.all(color: const Color(0xFFD0D5DD), width: 1.2),
+                                border: Border.all(
+                                    color: const Color(0xFFD0D5DD), width: 1.2),
                               ),
                               child: Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
                                 children: [
                                   IconButton(
                                     onPressed: () {
@@ -634,10 +710,13 @@ class _BookingScreenState extends State<BookingScreen> {
                               icon: Icons.table_restaurant_outlined,
                               child: Container(
                                 height: 52,
-                                padding: const EdgeInsets.symmetric(horizontal: 14),
+                                padding:
+                                    const EdgeInsets.symmetric(horizontal: 14),
                                 decoration: BoxDecoration(
                                   borderRadius: BorderRadius.circular(14),
-                                  border: Border.all(color: const Color(0xFFD0D5DD), width: 1.2),
+                                  border: Border.all(
+                                      color: const Color(0xFFD0D5DD),
+                                      width: 1.2),
                                 ),
                                 child: DropdownButtonHideUnderline(
                                   child: DropdownButton<String>(
@@ -645,23 +724,30 @@ class _BookingScreenState extends State<BookingScreen> {
                                     isExpanded: true,
                                     hint: const Text(
                                       'Auto-Assign Best Available Table',
-                                      style: TextStyle(color: Color(0xFF667085), fontSize: 14),
+                                      style: TextStyle(
+                                          color: Color(0xFF667085),
+                                          fontSize: 14),
                                     ),
                                     items: [
                                       const DropdownMenuItem<String>(
                                         value: null,
                                         child: Text(
                                           'Auto-Assign Best Available Table',
-                                          style: TextStyle(fontSize: 14, color: Color(0xFF09202D)),
+                                          style: TextStyle(
+                                              fontSize: 14,
+                                              color: Color(0xFF09202D)),
                                         ),
                                       ),
-                                      ..._availableTables.map((t) => DropdownMenuItem<String>(
-                                            value: t.id,
-                                            child: Text(
-                                              '${t.tableNumber} (${t.capacity} Seater • ${t.sectionName})',
-                                              style: const TextStyle(fontSize: 14, color: Color(0xFF09202D)),
-                                            ),
-                                          )),
+                                      ..._availableTables
+                                          .map((t) => DropdownMenuItem<String>(
+                                                value: t.id,
+                                                child: Text(
+                                                  '${t.tableNumber} (${t.capacity} Seater • ${t.sectionName})',
+                                                  style: const TextStyle(
+                                                      fontSize: 14,
+                                                      color: Color(0xFF09202D)),
+                                                ),
+                                              )),
                                     ],
                                     onChanged: (val) {
                                       setState(() {
@@ -681,7 +767,8 @@ class _BookingScreenState extends State<BookingScreen> {
                             icon: Icons.edit_note_rounded,
                             child: _buildTextField(
                               controller: _specialRequestController,
-                              hintText: 'e.g. Birthday, Anniversary, High Chair, etc.',
+                              hintText:
+                                  'e.g. Birthday, Anniversary, High Chair, etc.',
                               icon: Icons.edit_note_rounded,
                             ),
                           ),
@@ -702,7 +789,8 @@ class _BookingScreenState extends State<BookingScreen> {
                               ),
                               boxShadow: [
                                 BoxShadow(
-                                  color: const Color(0xFFFF7A00).withValues(alpha: 0.3),
+                                  color: const Color(0xFFFF7A00)
+                                      .withValues(alpha: 0.3),
                                   blurRadius: 12,
                                   offset: const Offset(0, 4),
                                 ),
@@ -727,7 +815,8 @@ class _BookingScreenState extends State<BookingScreen> {
                                       ),
                                     )
                                   : Row(
-                                      mainAxisAlignment: MainAxisAlignment.center,
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
                                       children: [
                                         if (_bookingType == 'Advance') ...[
                                           const Icon(
@@ -942,7 +1031,8 @@ class _BookingScreenState extends State<BookingScreen> {
           color: Color(0xFF09202D),
         ),
         suffixIcon: suffixIcon,
-        contentPadding: const EdgeInsets.symmetric(vertical: 14, horizontal: 14),
+        contentPadding:
+            const EdgeInsets.symmetric(vertical: 14, horizontal: 14),
         filled: true,
         fillColor: Colors.white,
         enabledBorder: OutlineInputBorder(

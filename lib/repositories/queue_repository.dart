@@ -30,19 +30,15 @@ class QueueRepositoryImpl implements QueueRepository {
     required int partySize,
   }) async {
     try {
-      final body = {
-        'branchId': branchId,
-        'guestName': guestName,
-        'phone': phone,
-        'partySize': partySize,
-      };
-
-      final response = await _apiService.post(
-        ApiConstants.queueEndpoint,
-        body: body,
+      final response = await _apiService.joinLiveQueue(
+        branchId: branchId,
+        customerName: guestName,
+        phone: phone,
+        partySize: partySize,
       );
 
-      if (response['data'] != null && response['data'] is Map<String, dynamic>) {
+      if (response['data'] != null &&
+          response['data'] is Map<String, dynamic>) {
         return response['data'] as Map<String, dynamic>;
       } else {
         throw ApiException('Invalid queue response structure from server.');
@@ -66,8 +62,10 @@ class QueueRepositoryImpl implements QueueRepository {
     required String phone,
   }) async {
     try {
-      final endpoint = '${ApiConstants.queueEndpoint}?branchId=${Uri.encodeComponent(branchId)}&phone=${Uri.encodeComponent(phone)}';
-      final response = await _apiService.get(endpoint);
+      final response = await _apiService.getLiveQueueStatus(
+        branchId: branchId,
+        phone: phone,
+      );
 
       if (response['data'] != null) {
         return response;

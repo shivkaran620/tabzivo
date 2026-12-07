@@ -16,24 +16,86 @@ class _LiveQueueScreenState extends State<LiveQueueScreen> {
   @override
   void initState() {
     super.initState();
-    _fetchTables();
+    _fetchData();
   }
 
-  Future<void> _fetchTables() async {
-    await AppState().loadRestaurantTables('11fa80f5-c3a1-41d5-9f6c-d4cd123fe851');
+  Future<void> _fetchData() async {
+    final branchId = '11fa80f5-c3a1-41d5-9f6c-d4cd123fe851';
+    await AppState().loadRestaurantTables(branchId);
+    await AppState().fetchLiveQueue(branchId, '');
   }
 
   final List<Map<String, dynamic>> _restaurantTables = [
-    {'number': 'T1', 'seats': '4 Seater', 'status': 'Occupied', 'token': 'T024', 'color': Color(0xFFFF7A00)},
-    {'number': 'T2', 'seats': '2 Seater', 'status': 'Available', 'token': '-', 'color': Color(0xFF27AE60)},
-    {'number': 'T3', 'seats': '4 Seater', 'status': 'Occupied', 'token': 'T025', 'color': Color(0xFFFF7A00)},
-    {'number': 'T4', 'seats': '6 Seater', 'status': 'Occupied', 'token': 'T026', 'color': Color(0xFFFF7A00)},
-    {'number': 'T5', 'seats': '4 Seater', 'status': 'Reserved', 'token': 'T028', 'color': Color(0xFF1570EF)},
-    {'number': 'T6', 'seats': '2 Seater', 'status': 'Available', 'token': '-', 'color': Color(0xFF27AE60)},
-    {'number': 'T7', 'seats': '4 Seater', 'status': 'Occupied', 'token': 'T027', 'color': Color(0xFFFF7A00)},
-    {'number': 'T8', 'seats': '8 Seater', 'status': 'Occupied', 'token': 'T029', 'color': Color(0xFFFF7A00)},
-    {'number': 'T9', 'seats': '4 Seater', 'status': 'Occupied', 'token': 'T023', 'color': Color(0xFFFF7A00)},
-    {'number': 'T10', 'seats': '6 Seater', 'status': 'Occupied', 'token': 'T022', 'color': Color(0xFFFF7A00)},
+    {
+      'number': 'T1',
+      'seats': '4 Seater',
+      'status': 'Occupied',
+      'token': 'T024',
+      'color': Color(0xFFFF7A00)
+    },
+    {
+      'number': 'T2',
+      'seats': '2 Seater',
+      'status': 'Available',
+      'token': '-',
+      'color': Color(0xFF27AE60)
+    },
+    {
+      'number': 'T3',
+      'seats': '4 Seater',
+      'status': 'Occupied',
+      'token': 'T025',
+      'color': Color(0xFFFF7A00)
+    },
+    {
+      'number': 'T4',
+      'seats': '6 Seater',
+      'status': 'Occupied',
+      'token': 'T026',
+      'color': Color(0xFFFF7A00)
+    },
+    {
+      'number': 'T5',
+      'seats': '4 Seater',
+      'status': 'Reserved',
+      'token': 'T028',
+      'color': Color(0xFF1570EF)
+    },
+    {
+      'number': 'T6',
+      'seats': '2 Seater',
+      'status': 'Available',
+      'token': '-',
+      'color': Color(0xFF27AE60)
+    },
+    {
+      'number': 'T7',
+      'seats': '4 Seater',
+      'status': 'Occupied',
+      'token': 'T027',
+      'color': Color(0xFFFF7A00)
+    },
+    {
+      'number': 'T8',
+      'seats': '8 Seater',
+      'status': 'Occupied',
+      'token': 'T029',
+      'color': Color(0xFFFF7A00)
+    },
+    {
+      'number': 'T9',
+      'seats': '4 Seater',
+      'status': 'Occupied',
+      'token': 'T023',
+      'color': Color(0xFFFF7A00)
+    },
+    {
+      'number': 'T10',
+      'seats': '6 Seater',
+      'status': 'Occupied',
+      'token': 'T022',
+      'color': Color(0xFFFF7A00)
+    },
   ];
 
   @override
@@ -51,7 +113,8 @@ class _LiveQueueScreenState extends State<LiveQueueScreen> {
               children: [
                 // Top Segmented Tabs Row
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                   child: Row(
                     children: [
                       Expanded(
@@ -85,7 +148,8 @@ class _LiveQueueScreenState extends State<LiveQueueScreen> {
                 Expanded(
                   child: SingleChildScrollView(
                     physics: const BouncingScrollPhysics(),
-                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                     child: _buildDynamicTabContent(appState),
                   ),
                 ),
@@ -129,7 +193,8 @@ class _LiveQueueScreenState extends State<LiveQueueScreen> {
               Expanded(
                 flex: 6,
                 child: Container(
-                  padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 12),
+                  padding:
+                      const EdgeInsets.symmetric(vertical: 14, horizontal: 12),
                   decoration: BoxDecoration(
                     gradient: const LinearGradient(
                       colors: [Color(0xFF1E8E3E), Color(0xFF137333)],
@@ -141,7 +206,8 @@ class _LiveQueueScreenState extends State<LiveQueueScreen> {
                     children: [
                       const Row(
                         children: [
-                          Icon(Icons.room_service_outlined, color: Colors.white, size: 20),
+                          Icon(Icons.room_service_outlined,
+                              color: Colors.white, size: 20),
                           SizedBox(width: 6),
                           Text(
                             'Now Serving',
@@ -188,7 +254,8 @@ class _LiveQueueScreenState extends State<LiveQueueScreen> {
                         const SizedBox(height: 6),
                         Row(
                           children: [
-                            const Icon(Icons.table_restaurant_outlined, color: Color(0xFF27AE60), size: 18),
+                            const Icon(Icons.table_restaurant_outlined,
+                                color: Color(0xFF27AE60), size: 18),
                             const SizedBox(width: 4),
                             Text(
                               '${appState.occupiedTablesCount} Tables',
@@ -202,7 +269,8 @@ class _LiveQueueScreenState extends State<LiveQueueScreen> {
                         ),
                       ],
                     ),
-                    Container(width: 1, height: 40, color: const Color(0xFFEAECF0)),
+                    Container(
+                        width: 1, height: 40, color: const Color(0xFFEAECF0)),
                     Column(
                       children: [
                         const Text(
@@ -216,7 +284,8 @@ class _LiveQueueScreenState extends State<LiveQueueScreen> {
                         const SizedBox(height: 6),
                         Row(
                           children: [
-                            const Icon(Icons.table_restaurant_outlined, color: Color(0xFF27AE60), size: 18),
+                            const Icon(Icons.table_restaurant_outlined,
+                                color: Color(0xFF27AE60), size: 18),
                             const SizedBox(width: 4),
                             Text(
                               '${appState.availableTablesCount} Tables',
@@ -254,7 +323,8 @@ class _LiveQueueScreenState extends State<LiveQueueScreen> {
                 children: [
                   const Row(
                     children: [
-                      Icon(Icons.groups_outlined, color: Color(0xFF09202D), size: 22),
+                      Icon(Icons.groups_outlined,
+                          color: Color(0xFF09202D), size: 22),
                       SizedBox(width: 8),
                       Text(
                         'Live Queue',
@@ -277,7 +347,8 @@ class _LiveQueueScreenState extends State<LiveQueueScreen> {
                       ),
                       const SizedBox(width: 4),
                       IconButton(
-                        icon: const Icon(Icons.refresh_rounded, color: Color(0xFF27AE60), size: 18),
+                        icon: const Icon(Icons.refresh_rounded,
+                            color: Color(0xFF27AE60), size: 18),
                         onPressed: () {
                           setState(() {});
                         },
@@ -292,17 +363,45 @@ class _LiveQueueScreenState extends State<LiveQueueScreen> {
 
               // Table Columns Header
               Container(
-                padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 10),
+                padding:
+                    const EdgeInsets.symmetric(vertical: 8, horizontal: 10),
                 decoration: BoxDecoration(
                   color: const Color(0xFFF8F9FA),
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: const Row(
                   children: [
-                    Expanded(flex: 2, child: Text('Token', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12, color: Color(0xFF475467)))),
-                    Expanded(flex: 2, child: Text('Guests', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12, color: Color(0xFF475467)))),
-                    Expanded(flex: 4, child: Center(child: Text('Status', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12, color: Color(0xFF475467))))),
-                    Expanded(flex: 3, child: Align(alignment: Alignment.centerRight, child: Text('Est. Wait', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 12, color: Color(0xFF475467))))),
+                    Expanded(
+                        flex: 2,
+                        child: Text('Token',
+                            style: TextStyle(
+                                fontWeight: FontWeight.bold,
+                                fontSize: 12,
+                                color: Color(0xFF475467)))),
+                    Expanded(
+                        flex: 2,
+                        child: Text('Guests',
+                            style: TextStyle(
+                                fontWeight: FontWeight.bold,
+                                fontSize: 12,
+                                color: Color(0xFF475467)))),
+                    Expanded(
+                        flex: 4,
+                        child: Center(
+                            child: Text('Status',
+                                style: TextStyle(
+                                    fontWeight: FontWeight.bold,
+                                    fontSize: 12,
+                                    color: Color(0xFF475467))))),
+                    Expanded(
+                        flex: 3,
+                        child: Align(
+                            alignment: Alignment.centerRight,
+                            child: Text('Est. Wait',
+                                style: TextStyle(
+                                    fontWeight: FontWeight.bold,
+                                    fontSize: 12,
+                                    color: Color(0xFF475467))))),
                   ],
                 ),
               ),
@@ -325,14 +424,16 @@ class _LiveQueueScreenState extends State<LiveQueueScreen> {
                     label: 'In Queue',
                     color: const Color(0xFF1570EF),
                   ),
-                  Container(width: 1, height: 35, color: const Color(0xFFEAECF0)),
+                  Container(
+                      width: 1, height: 35, color: const Color(0xFFEAECF0)),
                   _buildSummaryStat(
                     icon: Icons.table_restaurant_outlined,
                     number: '${appState.occupiedTablesCount}',
                     label: 'Tables Occupied',
                     color: const Color(0xFFFF7A00),
                   ),
-                  Container(width: 1, height: 35, color: const Color(0xFFEAECF0)),
+                  Container(
+                      width: 1, height: 35, color: const Color(0xFFEAECF0)),
                   _buildSummaryStat(
                     icon: Icons.table_restaurant_outlined,
                     number: '${appState.availableTablesCount}',
@@ -412,7 +513,6 @@ class _LiveQueueScreenState extends State<LiveQueueScreen> {
                 ),
               ),
               const SizedBox(height: 14),
-
               GridView.builder(
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
@@ -436,7 +536,9 @@ class _LiveQueueScreenState extends State<LiveQueueScreen> {
                     seats = '${table.capacity} Seater';
                     final isAvail = table.status == 'available';
                     status = isAvail ? 'Available' : 'Occupied';
-                    statusColor = isAvail ? const Color(0xFF27AE60) : const Color(0xFFFF7A00);
+                    statusColor = isAvail
+                        ? const Color(0xFF27AE60)
+                        : const Color(0xFFFF7A00);
                     section = table.sectionName;
                   } else {
                     number = 'Table ${index + 1}';
@@ -451,7 +553,9 @@ class _LiveQueueScreenState extends State<LiveQueueScreen> {
                     decoration: BoxDecoration(
                       color: statusColor.withValues(alpha: 0.08),
                       borderRadius: BorderRadius.circular(16),
-                      border: Border.all(color: statusColor.withValues(alpha: 0.4), width: 1.5),
+                      border: Border.all(
+                          color: statusColor.withValues(alpha: 0.4),
+                          width: 1.5),
                     ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -469,7 +573,8 @@ class _LiveQueueScreenState extends State<LiveQueueScreen> {
                               ),
                             ),
                             Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 8, vertical: 3),
                               decoration: BoxDecoration(
                                 color: statusColor,
                                 borderRadius: BorderRadius.circular(8),
@@ -487,17 +592,20 @@ class _LiveQueueScreenState extends State<LiveQueueScreen> {
                         ),
                         Row(
                           children: [
-                            const Icon(Icons.event_seat_outlined, size: 14, color: Color(0xFF667085)),
+                            const Icon(Icons.event_seat_outlined,
+                                size: 14, color: Color(0xFF667085)),
                             const SizedBox(width: 4),
                             Text(
                               seats,
-                              style: const TextStyle(fontSize: 12, color: Color(0xFF667085)),
+                              style: const TextStyle(
+                                  fontSize: 12, color: Color(0xFF667085)),
                             ),
                           ],
                         ),
                         Row(
                           children: [
-                            const Icon(Icons.location_on_outlined, size: 14, color: Color(0xFF09202D)),
+                            const Icon(Icons.location_on_outlined,
+                                size: 14, color: Color(0xFF09202D)),
                             const SizedBox(width: 4),
                             Expanded(
                               child: Text(
@@ -541,7 +649,8 @@ class _LiveQueueScreenState extends State<LiveQueueScreen> {
           ),
           child: Row(
             children: [
-              const Icon(Icons.event_available_outlined, color: Color(0xFFFF7A00), size: 28),
+              const Icon(Icons.event_available_outlined,
+                  color: Color(0xFFFF7A00), size: 28),
               const SizedBox(width: 14),
               Expanded(
                 child: Column(
@@ -557,7 +666,8 @@ class _LiveQueueScreenState extends State<LiveQueueScreen> {
                     ),
                     Text(
                       '${queueList.length} Reservations registered for today.',
-                      style: const TextStyle(fontSize: 12, color: Color(0xFF667085)),
+                      style: const TextStyle(
+                          fontSize: 12, color: Color(0xFF667085)),
                     ),
                   ],
                 ),
@@ -587,69 +697,75 @@ class _LiveQueueScreenState extends State<LiveQueueScreen> {
                 ),
               ),
               const SizedBox(height: 14),
-
               ...queueList.map((item) => Container(
-                margin: const EdgeInsets.only(bottom: 12),
-                padding: const EdgeInsets.all(14),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: const Color(0xFFEAECF0), width: 1.2),
-                  boxShadow: const [
-                    BoxShadow(color: Colors.black12, blurRadius: 4, offset: Offset(0, 2)),
-                  ],
-                ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Row(
+                    margin: const EdgeInsets.only(bottom: 12),
+                    padding: const EdgeInsets.all(14),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(16),
+                      border: Border.all(
+                          color: const Color(0xFFEAECF0), width: 1.2),
+                      boxShadow: const [
+                        BoxShadow(
+                            color: Colors.black12,
+                            blurRadius: 4,
+                            offset: Offset(0, 2)),
+                      ],
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                          decoration: BoxDecoration(
-                            color: item.status == QueueStatus.nowServing
-                                ? const Color(0xFF27AE60).withValues(alpha: 0.15)
-                                : const Color(0xFFFF7A00).withValues(alpha: 0.15),
-                            borderRadius: BorderRadius.circular(10),
-                          ),
-                          child: Text(
-                            item.tokenNumber,
-                            style: TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w900,
-                              color: item.status == QueueStatus.nowServing
-                                  ? const Color(0xFF1E8E3E)
-                                  : const Color(0xFFFF7A00),
-                            ),
-                          ),
-                        ),
-                        const SizedBox(width: 12),
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
+                        Row(
                           children: [
-                            Text(
-                              '${item.guests} Guests',
-                              style: const TextStyle(
-                                fontSize: 15,
-                                fontWeight: FontWeight.bold,
-                                color: Color(0xFF09202D),
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 10, vertical: 6),
+                              decoration: BoxDecoration(
+                                color: item.status == QueueStatus.nowServing
+                                    ? const Color(0xFF27AE60)
+                                        .withValues(alpha: 0.15)
+                                    : const Color(0xFFFF7A00)
+                                        .withValues(alpha: 0.15),
+                                borderRadius: BorderRadius.circular(10),
+                              ),
+                              child: Text(
+                                item.tokenNumber,
+                                style: TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w900,
+                                  color: item.status == QueueStatus.nowServing
+                                      ? const Color(0xFF1E8E3E)
+                                      : const Color(0xFFFF7A00),
+                                ),
                               ),
                             ),
-                            Text(
-                              'Est. Wait: ${item.estimatedWait}',
-                              style: const TextStyle(
-                                fontSize: 12,
-                                color: Color(0xFF667085),
-                              ),
+                            const SizedBox(width: 12),
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  '${item.guests} Guests',
+                                  style: const TextStyle(
+                                    fontSize: 15,
+                                    fontWeight: FontWeight.bold,
+                                    color: Color(0xFF09202D),
+                                  ),
+                                ),
+                                Text(
+                                  'Est. Wait: ${item.estimatedWait}',
+                                  style: const TextStyle(
+                                    fontSize: 12,
+                                    color: Color(0xFF667085),
+                                  ),
+                                ),
+                              ],
                             ),
                           ],
                         ),
+                        _buildStatusBadge(item.status),
                       ],
                     ),
-                    _buildStatusBadge(item.status),
-                  ],
-                ),
-              )),
+                  )),
             ],
           ),
         ),
@@ -716,7 +832,9 @@ class _LiveQueueScreenState extends State<LiveQueueScreen> {
       margin: const EdgeInsets.symmetric(vertical: 4),
       padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 10),
       decoration: BoxDecoration(
-        color: isNowServing ? const Color(0xFFEAF7ED) : (isNext ? const Color(0xFFFFF8EE) : Colors.transparent),
+        color: isNowServing
+            ? const Color(0xFFEAF7ED)
+            : (isNext ? const Color(0xFFFFF8EE) : Colors.transparent),
         borderRadius: BorderRadius.circular(12),
       ),
       child: Row(
@@ -737,7 +855,9 @@ class _LiveQueueScreenState extends State<LiveQueueScreen> {
                 style: TextStyle(
                   fontWeight: FontWeight.bold,
                   fontSize: 14,
-                  color: isNowServing ? const Color(0xFF1E8E3E) : const Color(0xFF09202D),
+                  color: isNowServing
+                      ? const Color(0xFF1E8E3E)
+                      : const Color(0xFF09202D),
                 ),
               ),
             ),
@@ -748,7 +868,8 @@ class _LiveQueueScreenState extends State<LiveQueueScreen> {
             flex: 2,
             child: Row(
               children: [
-                const Icon(Icons.person_outline_rounded, size: 16, color: Color(0xFF667085)),
+                const Icon(Icons.person_outline_rounded,
+                    size: 16, color: Color(0xFF667085)),
                 const SizedBox(width: 4),
                 Text(
                   '${item.guests}',
@@ -826,7 +947,8 @@ class _LiveQueueScreenState extends State<LiveQueueScreen> {
           child: const Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(Icons.keyboard_double_arrow_right_rounded, color: Color(0xFFFF7A00), size: 14),
+              Icon(Icons.keyboard_double_arrow_right_rounded,
+                  color: Color(0xFFFF7A00), size: 14),
               SizedBox(width: 2),
               Text(
                 'Next',
@@ -850,7 +972,8 @@ class _LiveQueueScreenState extends State<LiveQueueScreen> {
           child: const Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(Icons.access_time_rounded, color: Color(0xFF1570EF), size: 14),
+              Icon(Icons.access_time_rounded,
+                  color: Color(0xFF1570EF), size: 14),
               SizedBox(width: 4),
               Text(
                 'Waiting',

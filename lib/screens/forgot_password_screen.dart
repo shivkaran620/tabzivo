@@ -52,16 +52,13 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
             children: [
               const TabzivoLogoHeader(subtitle: 'Reset Password'),
               const SizedBox(height: 50),
-
               Container(
                 padding: const EdgeInsets.all(24),
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(24),
                 ),
-                child: _isSubmitted
-                    ? _buildSuccessView()
-                    : _buildFormView(),
+                child: _isSubmitted ? _buildSuccessView() : _buildFormView(),
               ),
             ],
           ),
@@ -93,12 +90,12 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
             ),
           ),
           const SizedBox(height: 30),
-
           TextFormField(
             controller: _emailController,
             decoration: InputDecoration(
               labelText: 'Email or Phone',
-              prefixIcon: const Icon(Icons.email_outlined, color: Color(0xFF667085)),
+              prefixIcon:
+                  const Icon(Icons.email_outlined, color: Color(0xFF667085)),
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12),
                 borderSide: const BorderSide(color: Color(0xFFEAECF0)),
@@ -121,9 +118,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
               return null;
             },
           ),
-
           const SizedBox(height: 30),
-
           SizedBox(
             width: double.infinity,
             height: 50,
