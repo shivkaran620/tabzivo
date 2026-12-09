@@ -8,8 +8,9 @@ abstract class ReservationRepository {
   Future<ReservationResponseModel> createReservation(
       ReservationRequestModel request);
   Future<List<ReservationResponseModel>> getReservations({
-    String branchId,
+    String? branchId,
     String? phone,
+    String? status,
   });
 }
 
@@ -59,13 +60,18 @@ class ReservationRepositoryImpl implements ReservationRepository {
 
   @override
   Future<List<ReservationResponseModel>> getReservations({
-    String branchId = '11fa80f5-c3a1-41d5-9f6c-d4cd123fe851',
+    String? branchId,
     String? phone,
+    String? status,
   }) async {
     try {
       final queryParams = <String>[];
-      if (branchId.isNotEmpty) {
+      if (branchId != null && branchId.isNotEmpty) {
         queryParams.add('branchId=${Uri.encodeComponent(branchId)}');
+      }
+
+      if (status != null && status.isNotEmpty) {
+        queryParams.add('status=${Uri.encodeComponent(status)}');
       }
 
       if (phone != null && phone.trim().isNotEmpty) {
@@ -82,12 +88,14 @@ class ReservationRepositoryImpl implements ReservationRepository {
 
       final queryString =
           queryParams.isNotEmpty ? '?${queryParams.join('&')}' : '';
-      final endpoint = '${ApiConstants.reservationsEndpoint}$queryString';
+      final endpoint = '${ApiConstants.myBookingsEndpoint}$queryString';
 
       final response = await _apiService.get(endpoint);
 
-      if (response['data'] != null && response['data'] is List) {
-        final List<dynamic> list = response['data'];
+      if (response['data'] != null &&
+          response['data']['bookings'] != null &&
+          response['data']['bookings'] is List) {
+        final List<dynamic> list = response['data']['bookings'];
         return list
             .map((json) =>
                 ReservationResponseModel.fromJson(json as Map<String, dynamic>))

@@ -2,7 +2,7 @@ class ApiConstants {
   /// Single centralized Base URL for the entire application.
   /// Update this value here to change the API server host everywhere.
   static const String baseUrl =
-      'https://minority-scoring-champion-simultaneously.trycloudflare.com/api/v1';
+      'https://nicole-membership-ozone-mixing.trycloudflare.com/api/v1';
 
   // Auth & Profile Endpoints
   static const String registerEndpoint = '/dining/auth/register';
@@ -20,6 +20,7 @@ class ApiConstants {
 
   // Reservation / Table Booking Endpoints
   static const String reservationsEndpoint = '/dining/reservations';
+  static const String myBookingsEndpoint = '/dining/my-bookings';
 
   // Waitlist Queue Endpoints
   static const String queueEndpoint = '/dining/queue';

@@ -5,6 +5,7 @@ import '../models/queue_item_model.dart';
 import '../models/restaurant_table_model.dart';
 import '../repositories/restaurant_repository.dart';
 import '../repositories/queue_repository.dart';
+import 'session_manager.dart';
 
 class AppState extends ChangeNotifier {
   static final AppState _instance = AppState._internal();
@@ -92,14 +93,25 @@ class AppState extends ChangeNotifier {
 
   int _tokenCounter = 28;
 
+  int _waitingCount = 0;
+  int _estimatedWaitMinutes = 0;
+
   // Queue Methods
-  Future<void> fetchLiveQueue(String branchId, String phone) async {
+  Future<void> fetchLiveQueue(String branchId, {String? phone}) async {
     try {
+      String? phoneToUse = phone;
+      if (phoneToUse == null || phoneToUse.isEmpty) {
+        phoneToUse = await SessionManager().getGuestPhone();
+      }
+
       final repo = QueueRepositoryImpl();
       final response =
-          await repo.checkLiveQueue(branchId: branchId, phone: phone);
+          await repo.checkLiveQueue(branchId: branchId, phone: phoneToUse);
       if (response['data'] != null) {
         final data = response['data'] as Map<String, dynamic>;
+
+        _waitingCount = data['waitingCount'] ?? 0;
+        _estimatedWaitMinutes = data['estimatedWaitMinutes'] ?? 0;
 
         if (data['tickets'] != null && data['tickets'] is List) {
           final List<dynamic> ticketsList = data['tickets'];
@@ -326,8 +338,11 @@ class AppState extends ChangeNotifier {
   double get advanceAmount => (payableTotal * 0.35).roundToDouble();
 
   // Dynamic Queue Getters
-  int get inQueueCount =>
-      _queueList.where((item) => item.status == QueueStatus.waiting).length;
+  int get inQueueCount => _waitingCount > 0
+      ? _waitingCount
+      : _queueList.where((item) => item.status == QueueStatus.waiting).length;
+
+  int get estimatedWaitMinutes => _estimatedWaitMinutes;
 
   String get nowServingToken {
     final item = _queueList.firstWhere(

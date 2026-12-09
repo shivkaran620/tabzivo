@@ -5,6 +5,7 @@ import '../models/auth/user_model.dart';
 class SessionManager {
   static const String _keyIsLoggedIn = 'is_logged_in';
   static const String _keyUserData = 'user_data';
+  static const String _keyGuestPhone = 'guest_phone';
 
   static final SessionManager _instance = SessionManager._internal();
   factory SessionManager() => _instance;
@@ -44,10 +45,21 @@ class SessionManager {
     return user?.token;
   }
 
+  Future<void> saveGuestPhone(String phone) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_keyGuestPhone, phone);
+  }
+
+  Future<String?> getGuestPhone() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getString(_keyGuestPhone);
+  }
+
   /// Clears the saved session on logout.
   Future<void> clearSession() async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.remove(_keyIsLoggedIn);
     await prefs.remove(_keyUserData);
+    await prefs.remove(_keyGuestPhone);
   }
 }

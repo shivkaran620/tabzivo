@@ -22,6 +22,8 @@ class ApiService {
       final token = await SessionManager().getToken();
       if (token != null && token.isNotEmpty) {
         headers['Authorization'] = 'Bearer $token';
+      } else {
+        headers['Authorization'] = 'Bearer ';
       }
     }
     if (customHeaders != null) {
@@ -141,14 +143,16 @@ class ApiService {
   // LIVE QUEUE APIs (Without Client Login)
   // ===========================================================================
 
-  /// Get Live Queue Status (Guest by Phone)
+  /// Get Live Queue Status (Guest by Phone or Logged-in Diner)
   /// Returns waitingCount, estimatedWaitMinutes, and up to 5 active tickets
   Future<Map<String, dynamic>> getLiveQueueStatus({
     required String branchId,
-    required String phone,
+    String? phone,
   }) async {
-    final endpoint = '/api/v1/dining/queue?branchId=$branchId&phone=$phone';
-    return await get(endpoint, requireAuth: false);
+    final endpoint = phone != null && phone.isNotEmpty
+        ? '${ApiConstants.queueEndpoint}?branchId=$branchId&phone=$phone'
+        : '${ApiConstants.queueEndpoint}?branchId=$branchId';
+    return await get(endpoint);
   }
 
   /// Join Live Queue (Create Ticket for Guest)
@@ -161,7 +165,7 @@ class ApiService {
     String? preferredSectionId,
     String? notes,
   }) async {
-    final endpoint = '/api/v1/dining/queue';
+    final endpoint = ApiConstants.queueEndpoint;
     final body = {
       'branchId': branchId,
       'partySize': partySize,
@@ -170,7 +174,7 @@ class ApiService {
       'preferredSectionId': preferredSectionId,
       'notes': notes,
     };
-    return await post(endpoint, body: body, requireAuth: false);
+    return await post(endpoint, body: body);
   }
 
   Map<String, dynamic> _handleResponse(http.Response response) {

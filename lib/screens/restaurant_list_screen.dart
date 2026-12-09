@@ -9,6 +9,7 @@ import 'booking_screen.dart';
 import 'bookings_list_screen.dart';
 import 'favorites_screen.dart';
 import 'live_queue_screen.dart';
+import 'live_queue_location_screen.dart';
 import 'menu_screen.dart';
 import 'orders_list_screen.dart';
 import 'profile_screen.dart';
@@ -202,8 +203,11 @@ class _RestaurantListScreenState extends State<RestaurantListScreen> {
     switch (_selectedIndex) {
       case 0:
         return _buildRestaurantListTab();
+      // case 1:
+      //   return const LiveQueueScreen();
       case 1:
-        return const LiveQueueScreen();
+        return const LiveQueueLocationScreen();
+      // return const LiveQueueScreen();
       case 2:
         return const BookingsListScreen();
       default:

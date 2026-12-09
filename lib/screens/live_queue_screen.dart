@@ -4,7 +4,11 @@ import '../services/app_state.dart';
 import '../widgets/tabzivo_logo.dart';
 
 class LiveQueueScreen extends StatefulWidget {
-  const LiveQueueScreen({super.key});
+  final String branchId;
+  const LiveQueueScreen({
+    super.key,
+    this.branchId = '11fa80f5-c3a1-41d5-9f6c-d4cd123fe851',
+  });
 
   @override
   State<LiveQueueScreen> createState() => _LiveQueueScreenState();
@@ -20,9 +24,9 @@ class _LiveQueueScreenState extends State<LiveQueueScreen> {
   }
 
   Future<void> _fetchData() async {
-    final branchId = '11fa80f5-c3a1-41d5-9f6c-d4cd123fe851';
+    final branchId = widget.branchId;
     await AppState().loadRestaurantTables(branchId);
-    await AppState().fetchLiveQueue(branchId, '');
+    await AppState().fetchLiveQueue(branchId);
   }
 
   final List<Map<String, dynamic>> _restaurantTables = [
@@ -107,6 +111,18 @@ class _LiveQueueScreenState extends State<LiveQueueScreen> {
       builder: (context, child) {
         return Scaffold(
           backgroundColor: const Color(0xFF09202D),
+          appBar: AppBar(
+            backgroundColor: Colors.transparent,
+            elevation: 0,
+            leading: IconButton(
+              icon: const Icon(Icons.arrow_back_rounded, color: Colors.white),
+              onPressed: () => Navigator.of(context).pop(),
+            ),
+            title: const TabzivoLogoHeader(
+              isHeaderSmall: true,
+              subtitle: 'Live Queue & Table Status',
+            ),
+          ),
           body: SafeArea(
             bottom: false,
             child: Column(
@@ -125,14 +141,14 @@ class _LiveQueueScreenState extends State<LiveQueueScreen> {
                         ),
                       ),
                       const SizedBox(width: 8),
-                      Expanded(
+                     /* Expanded(
                         child: _buildTopTab(
                           title: 'Table Status',
                           icon: Icons.table_restaurant_outlined,
                           isSelected: _selectedTab == 'Table Status',
                         ),
                       ),
-                      const SizedBox(width: 8),
+                      const SizedBox(width: 8),*/
                       Expanded(
                         child: _buildTopTab(
                           title: 'Today Bookings',
@@ -162,9 +178,9 @@ class _LiveQueueScreenState extends State<LiveQueueScreen> {
   }
 
   Widget _buildDynamicTabContent(AppState appState) {
-    if (_selectedTab == 'Table Status') {
+  /*  if (_selectedTab == 'Table Status') {
       return _buildTableStatusView(appState);
-    } else if (_selectedTab == 'Today Bookings') {
+    } else*/ if (_selectedTab == 'Today Bookings') {
       return _buildTodayBookingsView(appState);
     } else {
       return _buildLiveQueueView(appState);

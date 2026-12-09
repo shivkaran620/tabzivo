@@ -1,4 +1,3 @@
-import '../constants/api_constants.dart';
 import '../services/api_exception.dart';
 import '../services/api_service.dart';
 
@@ -12,7 +11,7 @@ abstract class QueueRepository {
 
   Future<Map<String, dynamic>> checkLiveQueue({
     String branchId,
-    required String phone,
+    String? phone,
   });
 }
 
@@ -59,7 +58,7 @@ class QueueRepositoryImpl implements QueueRepository {
   @override
   Future<Map<String, dynamic>> checkLiveQueue({
     String branchId = '11fa80f5-c3a1-41d5-9f6c-d4cd123fe851',
-    required String phone,
+    String? phone,
   }) async {
     try {
       final response = await _apiService.getLiveQueueStatus(

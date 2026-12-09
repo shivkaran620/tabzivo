@@ -3,6 +3,7 @@ import '../view_models/auth_view_model.dart';
 import '../widgets/tabzivo_logo.dart';
 import 'forgot_password_screen.dart';
 import 'verification_screen.dart';
+import 'restaurant_list_screen.dart';
 
 class AuthScreen extends StatefulWidget {
   const AuthScreen({super.key});
@@ -457,6 +458,31 @@ class _AuthScreenState extends State<AuthScreen> {
                             ),
                           ),
                         ],
+                      ),
+                      const SizedBox(height: 16),
+                      Center(
+                        child: TextButton(
+                          onPressed: () {
+                            /* Navigator.of(context).push(
+                              MaterialPageRoute(
+                                builder: (context) => const RestaurantListScreen(),
+                              ),
+                            );*/
+                            Navigator.of(context).pushAndRemoveUntil(
+                              MaterialPageRoute(
+                                  builder: (context) =>
+                                      const RestaurantListScreen()),
+                              (route) => false,
+                            );
+                          },
+                          child: const Text(
+                            'Skip for now',
+                            style: TextStyle(
+                              color: Color(0xFF667085),
+                              decoration: TextDecoration.underline,
+                            ),
+                          ),
+                        ),
                       ),
                     ],
                   ),

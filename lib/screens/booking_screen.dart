@@ -184,10 +184,13 @@ class _BookingScreenState extends State<BookingScreen> {
       } else {
         // Today (Live Queue)
         final repo = QueueRepositoryImpl();
+        final phone = _phoneController.text.trim();
+        await SessionManager().saveGuestPhone(phone);
+
         final response = await repo.joinQueue(
           branchId: widget.branchId,
           guestName: _nameController.text.trim(),
-          phone: _phoneController.text.trim(),
+          phone: phone,
           partySize: _numberOfPersons,
         );
 

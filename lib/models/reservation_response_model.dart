@@ -16,6 +16,10 @@ class ReservationResponseModel {
   final String? notes;
   final String? createdAt;
   final String? tableNumber;
+  final String? branchName;
+  final Map<String, dynamic>? branchAddress;
+  final String? ticketNumber;
+  final int? estimatedWaitMinutes;
 
   ReservationResponseModel({
     required this.id,
@@ -33,6 +37,10 @@ class ReservationResponseModel {
     this.notes,
     this.createdAt,
     this.tableNumber,
+    this.branchName,
+    this.branchAddress,
+    this.ticketNumber,
+    this.estimatedWaitMinutes,
   });
 
   factory ReservationResponseModel.fromJson(Map<String, dynamic> json) {
@@ -64,6 +72,14 @@ class ReservationResponseModel {
       createdAt: json['created_at'] as String? ?? json['createdAt'] as String?,
       tableNumber:
           json['table_number'] as String? ?? json['tableNumber'] as String?,
+      branchName:
+          json['branch_name'] as String? ?? json['branchName'] as String?,
+      branchAddress: json['branch_address'] as Map<String, dynamic>? ??
+          json['branchAddress'] as Map<String, dynamic>?,
+      ticketNumber:
+          json['ticket_number'] as String? ?? json['ticketNumber'] as String?,
+      estimatedWaitMinutes: (json['estimated_wait_minutes'] as num?)?.toInt() ??
+          (json['estimatedWaitMinutes'] as num?)?.toInt(),
     );
   }
 
@@ -84,10 +100,14 @@ class ReservationResponseModel {
       'notes': notes,
       'created_at': createdAt,
       'table_number': tableNumber,
+      'branch_name': branchName,
+      'branch_address': branchAddress,
+      'ticket_number': ticketNumber,
+      'estimated_wait_minutes': estimatedWaitMinutes,
     };
   }
 
-  BookingModel toBookingModel({String restaurantName = 'The Food House'}) {
+  BookingModel toBookingModel({String? defaultRestaurantName}) {
     String dateStr = 'Today';
     String timeStr = 'Confirmed';
 
@@ -129,9 +149,11 @@ class ReservationResponseModel {
       bookingDate: dateStr,
       bookingTime: timeStr,
       specialRequest: notes,
-      restaurantName: restaurantName,
-      tokenNumber: tableNumber ?? 'T000',
-      estimatedWaitTime: status.toUpperCase(),
+      restaurantName: branchName ?? defaultRestaurantName ?? 'The Food House',
+      tokenNumber: ticketNumber ?? tableNumber ?? 'T000',
+      estimatedWaitTime: estimatedWaitMinutes != null
+          ? '≈ $estimatedWaitMinutes Minutes'
+          : status.toUpperCase(),
       tableNumber: tableNumber,
       status: status,
     );
